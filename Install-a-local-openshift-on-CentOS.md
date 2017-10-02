@@ -39,3 +39,31 @@ $ sudo systemctl enable libvirtd
 ```
 
 7. Download the CDK from [Red Hat developers webpage](https://developers.redhat.com/products/cdk/download/) and copy it to the server. Using Filezilla is a easy way to copy files to a remote server. ![filezilla](images/filezilla.PNG)
+
+8. Copy the executable file to bin directory and add that folder to the system PATH.
+
+```
+$ mkdir -p ~/bin
+$ cp ~/Downloads/cdk-3.1.0-1-minishift* ~/bin/minishift
+$ chmod +x ~/bin/minishift
+$ export PATH=$PATH:$HOME/bin
+$ echo ‘export PATH=$PATH:$HOME/bin’ >> ~/.bashrc
+```
+
+9. Setup cdk
+
+```
+$ minishift setup-cdk
+```
+
+10. Configure red hat developer username and password.
+
+```
+$ export MINISHIFT_USERNAME=<RED_HAT_USERNAME>
+$ export MINISHIFT_PASSWORD='<RED_HAT_PASSWORD>'
+$ echo export MINISHIFT_USERNAME=$MINISHIFT_USERNAME >> ~/.bashrc
+$ echo export MINISHIFT_PASSWORD=$MINISHIFT_PASSWORD >> ~/.bashrc
+```
+
+
+[Install docker](https://docs.docker.com/engine/installation/linux/docker-ce/centos/#install-using-the-repository)
