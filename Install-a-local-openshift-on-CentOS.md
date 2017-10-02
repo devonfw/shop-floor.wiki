@@ -38,4 +38,4 @@ $ sudo systemctl start libvirtd
 $ sudo systemctl enable libvirtd
 ```
 
-7. Download the CDK from [Red Hat developers webpage](https://developers.redhat.com/products/cdk/download/) and copy it to the server. Using Filezilla is a easy way to copy files to a remote server. image::images/filezilla.PNG[, link="images/filezilla.PNG]
+7. Download the CDK from [Red Hat developers webpage](https://developers.redhat.com/products/cdk/download/) and copy it to the server. Using Filezilla is a easy way to copy files to a remote server. ![filezilla](images/filezilla.PNG)
