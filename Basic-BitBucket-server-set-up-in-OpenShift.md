@@ -59,7 +59,7 @@ The below steps correspond to the basic configuration of our BitBucket server.
 
 ### Step 4.5: Introduce your organization (Capgemini), en click Generate License
 
-## Step 4.6: Confirm that you want to install the license on the BitBucket server
+### Step 4.6: Confirm that you want to install the license on the BitBucket server
 
 The license key will be automatically generated. Click *Next*
 
