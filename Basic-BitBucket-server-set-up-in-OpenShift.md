@@ -21,26 +21,35 @@ The procedure below exposed consists basically in three main steps:
 ## Procedure
 ### Step 0: Log into our [OpenShift Web console](https://10.68.26.163:8443/console/logout)
 ![](./images/bitbucket/step0.png)
+
 ### Step 1: Get into Development project
+![](./images/bitbucket/step1.png)
 
 ### Step 2.1: Deploy a new image to the project
+![](./images/bitbucket/step2.1.png)
 
 ### Step 2.2: Introduce the image name (available in [Docker Hub](https://hub.docker.com/r/atlassian/bitbucket-server/)) and search
 Image name: **atlassian/bitbucket-server**
+![](./images/bitbucket/step2.2.png)
 
 ### Step 2.3: Leave by the moment the default config. since it is enough for the basic setup. Press Create
+![](./images/bitbucket/step2.3.png)
 
 ### Step 2.4: Copy the oc commands in case it is required to work via command line, and Go to overview
+![](./images/bitbucket/step2.4.png)
 
 ### Step 2.5: Wait until OpenShift deploys and starts up the image. All the info will be available.
 Please notice that there are no pre-configured routes, hence the application is not accessible from outside the cluster.
+![](./images/bitbucket/step2.5.png)
 
 ### Step 3: Create a route in order for the application to be accessible from outside the cluster (external traffic). Press Create
 Please notice that there are different fields that can be specified (hostname, port). If required, the value of those fields can be modified later.
+![](./images/bitbucket/step3a.png)
 
 Leave by the moment the default config. as it is enough for the basic setup.
 
 The route for external traffic is now available.
+![](./images/bitbucket/step3b.png)
 
 ***
 Now the BitBucker server container is up & running in our cluster.
@@ -52,23 +61,28 @@ The below steps correspond to the basic configuration of our BitBucket server.
 ### Step 4.1: Click on the link of the external traffic route. This will open our BitBucket server setup wizard
 
 ### Step 4.2: Leave by the moment the Internal database since it is enough for the basic setup (and it can be modified later), and click Next
+![](./images/bitbucket/step4.2.png)
 
 ### Step 4.3: Select the evaluation license, and click I have an account
+![](./images/bitbucket/step4.3.png)
 
 ### Step 4.4: Select the option Bitbucker (Server)
+![](./images/bitbucket/step4.4.png)
 
 ### Step 4.5: Introduce your organization (Capgemini), en click Generate License
 
 ### Step 4.6: Confirm that you want to install the license on the BitBucket server
-
-The license key will be automatically generated. Click *Next*
+![](./images/bitbucket/step4.6.png)
+The license key will be automatically generated. Click **Next**
 
 ### Step 4.7: Introduce the details of the Administration account.
 Since our BitBucket server is not going to be integrated with JIRA, click on Go to Bitbucket. The integration with JIRA can be configured later.
+![](./images/bitbucket/step4.2.png)
 
 ### Step 4.8: Log in with the admin account that has been just created
 
 ### DONE !!
+![](./images/bitbucket/done.png)
 
 
 
