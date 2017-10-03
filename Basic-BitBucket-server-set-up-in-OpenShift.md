@@ -78,7 +78,7 @@ The license key will be automatically generated. Click **Next**
 
 ### Step 4.7: Introduce the details of the Administration account.
 Since our BitBucket server is not going to be integrated with JIRA, click on Go to Bitbucket. The integration with JIRA can be configured later.
-![](./images/bitbucket/step4.2.png)
+![](./images/bitbucket/step4.7.png)
 
 ### Step 4.8: Log in with the admin account that has been just created
 
