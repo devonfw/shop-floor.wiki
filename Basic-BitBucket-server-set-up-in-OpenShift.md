@@ -12,3 +12,6 @@ The followed approach has been not using command line, but OpenShift Web Console
 ## Prerequisites
 - OpenShift up & running
 - Atlassian account (with personal account key)
+
+## Procedure
+### Step 0: Log into our [OpenShift Web console](https://10.68.26.163:8443/console/logout)
