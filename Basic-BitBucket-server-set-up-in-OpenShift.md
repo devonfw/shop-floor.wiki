@@ -7,7 +7,7 @@ BitBucket is the Atlassian tool that extends the Git functionality, by adding in
 
 BitBucket server is the Atlassian tool that runs the BitBucket services (See [BitBucket server](https://www.atlassian.com/software/bitbucket/server)).
 
-The followed approach has been not using command line, but OpenShift Web Console, by deploying the Docker image atlassian/bitbucket-server (available in [Docker Hub](https://hub.docker.com/r/atlassian/bitbucket-server/)) in the existing project Deployment
+The followed approach has been not using command line, but OpenShift Web Console, by deploying the Docker image atlassian/bitbucket-server (available in [Docker Hub](https://hub.docker.com/r/atlassian/bitbucket-server/)) in the existing project Deployment.
 
 ## Prerequisites
 - OpenShift up & running
