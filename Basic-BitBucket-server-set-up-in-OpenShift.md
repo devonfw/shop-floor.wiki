@@ -20,7 +20,7 @@ The procedure below exposed consists basically in three main steps:
 
 ## Procedure
 ### Step 0: Log into our [OpenShift Web console](https://10.68.26.163:8443/console/logout)
-
+![](./images/bitbucket/step0.png)
 ### Step 1: Get into Development project
 
 ### Step 2.1: Deploy a new image to the project
