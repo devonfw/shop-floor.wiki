@@ -16,7 +16,7 @@ The procedure below exposed consists basically in three main steps:
 
 ## Prerequisites
 - OpenShift up & running
-- Atlassian account (with personal account key). Not required for OpenShift, but for the initial server configuration.
+- Atlassian account (with personal account key). Not required for OpenShift, but for the initial BitBucket server configuration.
 
 ## Procedure
 ### Step 0: Log into our [OpenShift Web console](https://10.68.26.163:8443/console/logout)
