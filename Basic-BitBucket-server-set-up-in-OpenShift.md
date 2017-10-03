@@ -15,3 +15,7 @@ The followed approach has been not using command line, but OpenShift Web Console
 
 ## Procedure
 ### Step 0: Log into our [OpenShift Web console](https://10.68.26.163:8443/console/logout)
+
+### Step 1: Get into Development project
+
+### Step 2: Add a new image to the project
