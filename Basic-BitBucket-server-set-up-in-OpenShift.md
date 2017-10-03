@@ -18,4 +18,4 @@ The followed approach has been not using command line, but OpenShift Web Console
 
 ### Step 1: Get into Development project
 
-### Step 2: Add a new image to the project
+### Step 2: Deploy a new image to the project
