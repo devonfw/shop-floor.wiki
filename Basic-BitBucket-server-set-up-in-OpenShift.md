@@ -73,6 +73,7 @@ The below steps correspond to the basic configuration of our BitBucket server.
 
 ### Step 4.6: Confirm that you want to install the license on the BitBucket server
 ![](./images/bitbucket/step4.6.png)
+
 The license key will be automatically generated. Click **Next**
 
 ### Step 4.7: Introduce the details of the Administration account.
