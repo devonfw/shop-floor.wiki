@@ -69,7 +69,7 @@ The below steps correspond to the basic configuration of our BitBucket server.
 ### Step 4.4: Select the option Bitbucker (Server)
 ![](./images/bitbucket/step4.4.png)
 
-### Step 4.5: Introduce your organization (Capgemini), en click Generate License
+### Step 4.5: Introduce your organization (Capgemini), and click Generate License
 
 ### Step 4.6: Confirm that you want to install the license on the BitBucket server
 ![](./images/bitbucket/step4.6.png)
