@@ -1,4 +1,3 @@
-# Additional bitBucket server configuration in OpenShift
 _[Under construction]_
 ***
 The purpose of the present document is to provide the basic steps carried out to improve the configuration of BitBucket server in OpenShift.
