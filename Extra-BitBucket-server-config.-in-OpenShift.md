@@ -4,7 +4,7 @@ The purpose of the present document is to provide the basic steps carried out to
 
 The improved configuration consists on:
 - Persisten Volume Claims
-- Health Checks
+- Health Checks _(pending to be completed)_
 
 ## Persisten Volume Claims.
 Please notice that the BitBucket server container does not use persistent volume claims by default, which means that the data (e.g.: BitBucket server config.) will be lost from one deployment to another.
