@@ -15,7 +15,7 @@ Please notice that the BitBucket server container does not use persistent volume
 ### Step 1: Add storage
 ![](./images/bitbucket/xtraconfig/pvc1.png)
 
-### Step 2: Select the appropriate storage, or create it from scratch in necessary
+### Step 2: Select the appropriate storage, or create it from scratch if necessary
 ![](./images/bitbucket/xtraconfig/pvc2.png)
 
 ### Step 3: Introduce the required information
