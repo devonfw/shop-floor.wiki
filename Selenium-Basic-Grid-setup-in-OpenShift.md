@@ -23,6 +23,7 @@ It basically consists on a Selenium Server (also known as hub or simply server) 
 The present procedure is divided into two different main parts:
 - First part: Selenium Hub (server) installation
 - Second part: Selenium node installation (Firefox & Chrome)
+- Create persistent volumes for the hub and the node(s)
 
 ### Selenium Hub installation
 The followed approach consists on deploying new image from the OpenShift WenConsole.
@@ -39,7 +40,7 @@ _(Please notice that, as it is described in the additional documentation of the 
 ![](./images/selenium/hub/step2.png)
 
 #### Step 3: Introduce the appropriate resource name
-_(selenium_hub in this case)_
+_(selenium-hub in this case)_
 
 _(No additional config. is required by the moment)_
 ![](./images/selenium/hub/step3a.png)
@@ -66,3 +67,34 @@ Please notice that the server is not detecting any node up & running, since we h
 _(Same steps apply for Selenium Node Chrome with the selenium/node-chrome Docker image)_
 
 The key point of the nodes installation is to specify the host name and port of the hub. If this step is not correctly done, the container will be setup but the application will not run.
+
+The followed approach consists on deploying new image from the OpenShift WenConsole.
+
+The image as well as its documentation and details can be found at [Selenium Hub Docker Image](https://hub.docker.com/r/selenium/node-firefox/) _(firefox node in this case)_
+
+#### Step 1: Deploy Image
+Introduce the appropriate Docker Imgage name as it is specified in the [documentation](https://hub.docker.com/r/selenium/node-firefox/) _(selenium/node-firefox)_
+![](./images/selenium/node/step1.png)
+
+#### Step 2: Introduce the appropriate resource name
+_(selenium-node-firefox in this case)_
+![](./images/selenium/node/step2.png)
+
+#### Step 3: Introduce, as environment variables, the host name and port of the selenium hub previously created
+**Env. var. for selenium hub host name**
+- Name: HUB_PORT_4444_TCP_ADDR
+- Value: The Selenium hub host name. It's recommended to use the service name of the internal OpenShift service.
+
+**Env. var. for host selenium hub host port**
+- Name: HUB_PORT_4444_TCP_PORT
+- Value: 4444 _(by default)_, or the appropriate one if it was changed during the installation.
+![](./images/selenium/node/step3.png)
+
+#### DONE !!
+If the creation of the contianer was correct, we will be able to see our new selenium-node-firefox application up & running, as well as we will be able to see that the firefox node has correctly detected the selenium hub _(in the log of the POD)_
+![](./images/selenium/node/done1.png)
+
+![](./images/selenium/node/done2.png)
+
+If we go back to the configuration of the SeleniumHub thourgh the WebConsole, we also will be able to see the our new firefox node
+![](./images/selenium/node/done3.png)
