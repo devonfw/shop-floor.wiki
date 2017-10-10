@@ -63,6 +63,8 @@ The Selenium Server is now accesible from outside the cluster. Click on the link
 Please notice that the server is not detecting any node up & running, since we have not yet installed none of them.
 ![](./images/selenium/hub/done2.png)
 
+***
+
 ### Selenium Node Firefox installation
 _(Same steps apply for Selenium Node Chrome with the selenium/node-chrome Docker image)_
 
@@ -98,3 +100,10 @@ If the creation of the contianer was correct, we will be able to see our new sel
 
 If we go back to the configuration of the SeleniumHub thourgh the WebConsole, we also will be able to see the our new firefox node
 ![](./images/selenium/node/done3.png)
+
+***
+
+### Persisten Volumes
+Last part of the installation of the Selenium Grid consists on creating persisten volumes for both, the hub container and the node container.
+
+Persisten Volumes can be easely created folling the the [BitBucket Extra server configuration](./BitBucket-Extra-server-configuration.md)
