@@ -106,4 +106,4 @@ If we go back to the configuration of the SeleniumHub thourgh the WebConsole, we
 ### Persisten Volumes
 Last part of the installation of the Selenium Grid consists on creating persisten volumes for both, the hub container and the node container.
 
-Persisten Volumes can be easely created folling the the [BitBucket Extra server configuration](./BitBucket-Extra-server-configuration.md)
+Persisten Volumes can be easely created folling the the [BitBucket Extra server configuration](BitBucket-Extra-server-configuration)
