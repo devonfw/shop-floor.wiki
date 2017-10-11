@@ -91,7 +91,7 @@ To stand out:
 - `--name gitlab-ee` will be the name of the container
 - `--hostname mygitlab.com` will be the name of our host for this scenario. Notice that this host name must be delcared in the hosts file of the machine. _(The host name must be provided by the company or organization)_
 - `--publish 8888:8888 --publish 22:22` are the TCP/SSH ports
-- `--env GITLAB_OMNIBUS_CONFIG="external_url 'http://mygitlab.com:8888'; gitlab_rails['gitlab_shell_ssh_port']=22;"` Are the two **GitLab env. variables that must be specified in order for the application to be accesible thourgh its hostname**.
+- `--env GITLAB_OMNIBUS_CONFIG="external_url 'http://mygitlab.com:8888'; gitlab_rails['gitlab_shell_ssh_port']=22;"` Are the two **GitLab env. variables that must be specified in order for the application to be accessible through its host name**.
 - `gitlab/gitlab-ee` name of the image from which the container will be created
 
 **Important**
