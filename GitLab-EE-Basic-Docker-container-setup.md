@@ -11,7 +11,7 @@ There are three main GitLab products:
 - Enterprise Edition Premium EEP (or simply EP)
 
 The current scenario has been implemented:
-- From Windows 10
+- In Windows 10
 - Using GitLab EE product
 - With both ways: Running a Docker image from Docker, and using a Docker Compose
 - Using [CMDR](http://cmder.net/). _(CMD or PowerShell would also be valid)_
@@ -19,10 +19,11 @@ The current scenario has been implemented:
 ## Aditional documentation:
 - [GitLab](https://docs.gitlab.com/ee/README.html)
 - [GitLab Docker](https://hub.docker.com/u/gitlab/)
+- [Docker Compose](https://docs.docker.com/compose/)
 
 # Prerequisites
 - Docker Engine up & running
-- Docker Compose
+- Docker Compose installed
 
 # Procedure
 
@@ -91,7 +92,7 @@ To stand out:
 - `--name gitlab-ee` will be the name of the container
 - `--hostname mygitlab.com` will be the name of our host for this scenario. Notice that this host name must be delcared in the hosts file of the machine. _(The host name must be provided by the company or organization)_
 - `--publish 8888:8888 --publish 22:22` are the TCP/SSH ports
-- `--env GITLAB_OMNIBUS_CONFIG="external_url 'http://mygitlab.com:8888'; gitlab_rails['gitlab_shell_ssh_port']=22;"` Are the two **GitLab env. variables that must be specified in order for the application to be accessible through its host name**.
+- `--env GITLAB_OMNIBUS_CONFIG="external_url 'http://mygitlab.com:8888'; gitlab_rails['gitlab_shell_ssh_port']=22;"` Are the two **GitLab env. variables that must be specified in order for the application to be accesible through its hostname**.
 - `gitlab/gitlab-ee` name of the image from which the container will be created
 
 **Important**
@@ -119,3 +120,77 @@ CONTAINER ID    IMAGE               COMMAND             CREATED         STATUS  
 Go to `http://mygitlab.com:8888` or `localhost:8888` or `127.0.0.1:8888`
 ![](./images/gitlab/server_up&running.png)
 
+## Docker compose
+The basic docker-compose.yml _(or yaml)_ template has been obtained from [GitLab Documentation](https://docs.gitlab.com/omnibus/docker/README.html).
+
+Basic template:
+```yaml
+web:
+  image: 'gitlab/gitlab-ce:latest'
+  restart: always
+  hostname: 'gitlab.example.com'
+  environment:
+    GITLAB_OMNIBUS_CONFIG: |
+      external_url 'https://gitlab.example.com'
+      # Add any other gitlab.rb configuration here, each on its own line
+  ports:
+    - '80:80'
+    - '443:443'
+    - '22:22'
+  volumes:
+    - '/srv/gitlab/config:/etc/gitlab'
+    - '/srv/gitlab/logs:/var/log/gitlab'
+    - '/srv/gitlab/data:/var/opt/gitlab'
+```
+
+### Step 1: Create a yaml file named docker-compose.yml _(or yaml)_
+The content of our docker-compose file must be:
+```yaml
+web:
+  image: 'gitlab/gitlab-ee'
+  restart: always
+  hostname: 'mygitlab.com'
+  container_name: gitlab-ee
+  environment:
+    GITLAB_OMNIBUS_CONFIG: |
+      external_url 'http://mygitlab.com:8888'
+      gitlab_rails['gitlab_shell_ssh_port']=22
+  ports:
+    - '8888:8888'
+    - '22:22'
+```
+Notice that our yml file has been created by modifying the original GitLab template.
+
+To stand out:
+- the hostname and ports have been changed accordingly to our application _(should be provided by the company or organization)_
+- `container_name` has been added in order to have a readable and unique container name
+- **external_url** has been changed from http**s** to http in order to avoid issues with nginx _(nginx issues pending to be resolved)_.
+- **volumes** have been removed because those are the default ones used by the container, and are not required to be explicitly specified
+
+### Step 2: Run docker-compose command
+**The docker-compose command must be executed in the same directory where our yaml file is located**
+```yaml
+docker-compose up -d
+```
+The command returns the control almost immediately, however the container is being created in background.
+
+The result must be something similar to:
+```
+λ docker-compose up -d
+Creating gitlab-ee ...
+Creating gitlab-ee ... done
+```
+
+### Step 3: Check & confirm that the new container is up & running
+```
+docker ps
+```
+
+```
+CONTAINER ID    IMAGE               COMMAND             CREATED         STATUS                  PORTS                                                         NAMES
+da6b651a594e    gitlab/gitlab-ee    "/assets/wrapper"   3 minutes ago   Up 3 minutes (healthy)  80/tcp, 0.0.0.0:22->22/tcp, 0.0.0.0:8888->8888/tcp, 443/tcp   gitlab-ee
+```
+
+### Step 4: Check the GitLab server is up & running
+Go to `http://mygitlab.com:8888` or `localhost:8888` or `127.0.0.1:8888`
+![](./images/gitlab/server_up&running.png)
