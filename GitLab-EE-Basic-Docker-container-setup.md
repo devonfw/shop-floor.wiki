@@ -120,6 +120,8 @@ CONTAINER ID    IMAGE               COMMAND             CREATED         STATUS  
 Go to `http://mygitlab.com:8888` or `localhost:8888` or `127.0.0.1:8888`
 ![](./images/gitlab/server_up&running.png)
 
+***
+
 ## Docker compose
 The basic docker-compose.yml _(or yaml)_ template has been obtained from [GitLab Documentation](https://docs.gitlab.com/omnibus/docker/README.html).
 
