@@ -12,4 +12,4 @@ The purpose of the present document is to provide a high level description _(com
 |-|-|-|
 |Content Cell|Content Cell|Content Cell|
 |Content Cell|Content Cell|Content Cell|
-|-|-|-|
+|||
