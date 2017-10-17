@@ -5,9 +5,26 @@ The purpose of the present document is to provide a high level description _(com
 
 # Introduction
 
+_[TODO]_
+
 ## Additional documentation
+- [Netflix OSS, Spring Cloud, or Kubernetes? How About All of Them!](http://blog.christianposta.com/microservices/netflix-oss-or-kubernetes-how-about-both/)
+- [The Hardest Part of Microservices: Calling Your Services](http://blog.christianposta.com/microservices/the-hardest-part-of-microservices-calling-your-services/)
+- [Deploying Microservices: Spring Cloud vs. Kubernetes](https://dzone.com/articles/deploying-microservices-spring-cloud-vs-kubernetes)
+- [Microservice Architectures With Spring Cloud and Docker](https://dzone.com/articles/microservice-architecture-with-spring-cloud-and-do)
+- [Kubernetes Services](https://kubernetes.io/docs/concepts/services-networking/service/)
+- [Spring Cloud Netflix](https://cloud.spring.io/spring-cloud-netflix/)
+- [Spring Cloud Kubernetes](https://github.com/spring-cloud-incubator/spring-cloud-kubernetes#ribbon-discovery-in-kubernetes)
+- [Kubernetes Ingress Resources](https://kubernetes.io/docs/concepts/services-networking/ingress/)
+- [Client-side vs Server-side Load Balancing](https://devcentral.f5.com/articles/client-side-vs-server-side-load-balancing)
+- [Avoiding Bottlenecks with a Client-Side Load Balancer for Microservices](https://thenewstack.io/baker-street-avoiding-bottlenecks-with-a-client-side-load-balancer-for-microservices/)
+- [Devon Framework Microservices](https://github.com/devonfw/devon-guide/wiki/devon-microservices)
+- [ISTIO](https://istio.io/)
+- [Server-Side Architecture. Front-End Servers And Client-Side Random Load Balancing](http://highscalability.com/blog/2016/1/4/server-side-architecture-front-end-servers-and-client-side-r.html)
 
 # High level technology mapping
+
+## Spring Cloud Netflix OSS vs. Kubernetes
 |CONCERN|Spring Cloud & Netflix OSS|Kubernetes|
 |-|-|-|
 ||||
@@ -24,7 +41,32 @@ The purpose of the present document is to provide a high level description _(com
 |**Packaging, Dep., & Scheduling**|Spring Boot|Docker/Rkt, Scheduler & Deployment|
 |**Job Management**|Spring batch|Jobs & Scheduled Jobs|
 |**Singleton Application**|Spring Cloud Cluster|Pods|
-## Additional considerations to take into consideration regarding calls between services
+
+## Spring Cloud Kubernetes & Kubernetes
+
+### Service Discovery
+
+From **inside** the cluster, Spring provides the ´DiscoveryClient´ implementation, which allows querying Kubernetes **Services by name** _(Notice that a Kubernetes **Service** is a logical agrupation of pods under the same IP and is exposed as a collection of endpoints to the applications/containers running as pods)_
+
+Notice that, in order to allow this ´DiscoveryClient´ to work properly, the Kubernetes DNS service must be up & running in the Kubernetes cluster, so that every pods/container is able to resolve service names.
+
+The ´DicoveryClient´ can be easly used just by adding the maven dependency
+´´´xml
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-kubernetes</artifactId>
+    <version>${latest.version}</version>
+</dependency>
+´´´
+and autowiring the bean
+´´´java
+@Autowire
+private DiscoveryClient discoveryClient;
+´´´
+
+# Additional concerns
+
+## Calls between services
 - Adaptive routing / client side load balancing
 - Automatic retries
 - Timeout controls
@@ -41,3 +83,5 @@ The purpose of the present document is to provide a high level description _(com
 - Forced service isolation / outlier detection
 - Fault injection (ie, injecting delays? dropping ingress/egress packets?)
 - Internal releases/dark launches
+
+# PROS & CONS
