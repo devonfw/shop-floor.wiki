@@ -52,19 +52,19 @@ Notice that, in order to allow this ´DiscoveryClient´ to work properly, the Ku
 
 The ´DicoveryClient´ can be easly used just by adding the maven dependency
 
-´´´xml
+```xml
 <dependency>
     <groupId>org.springframework.cloud</groupId>
     <artifactId>spring-cloud-starter-kubernetes</artifactId>
     <version>${latest.version}</version>
 </dependency>
-´´´
+```
 and autowiring the bean
 
-´´´java
+```java
 @Autowire
 private DiscoveryClient discoveryClient;
-´´´
+```
 
 # Additional concerns
 
