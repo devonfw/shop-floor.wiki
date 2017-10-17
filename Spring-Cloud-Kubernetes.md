@@ -10,6 +10,7 @@ The purpose of the present document is to provide a high level description _(com
 # High level technology mapping
 |CONCERN|Spring Cloud & Netflix OSS|Kubernetes|
 |-|-|-|
+||||
 |**Confi. Management**|Content Cell|Content Cell|
 |**Service Discovery**|Content Cell|Content Cell|
 |**Load Balancing**|Content Cell|Content Cell|
