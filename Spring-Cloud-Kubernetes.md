@@ -8,7 +8,7 @@ The purpose of the present document is to provide a high level description _(com
 # Main concerns
 
 # High level technology mapping
-| CONCERN  | Spring Cloud & Netflix OSS | Kubernetes |
-| ------------- | ------------- | ------------- |
-| Content Cell  | Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  | Content Cell  |
+|CONCERN|Spring Cloud & Netflix OSS|Kubernetes|
+|-------------|-------------|-------------|
+|Content Cell|Content Cell|Content Cell|
+|Content Cell|Content Cell|Content Cell|
