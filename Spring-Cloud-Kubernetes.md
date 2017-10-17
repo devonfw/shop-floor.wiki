@@ -11,16 +11,16 @@ The purpose of the present document is to provide a high level description _(com
 |CONCERN|Spring Cloud & Netflix OSS|Kubernetes|
 |-|-|-|
 ||||
-|**Confi. Management**|Content Cell|Content Cell|
-|**Service Discovery**|Content Cell|Content Cell|
-|**Load Balancing**|Content Cell|Content Cell|
-|**API Gateway**|Content Cell|Content Cell|
-|**Service Security**|Content Cell|Content Cell|
-|**Centralized Logging**|Content Cell|Content Cell|
-|**Centralized Metrics**|Content Cell|Content Cell|
-|**Distributed Tracing**|Content Cell|Content Cell|
-|**Resilience & Fault Tolerance**|Content Cell|Content Cell|
-|**Auto Scaling & Self Healing**|Content Cell|Content Cell|
-|**Packaging, Dep., & Scheduling**|Content Cell|Content Cell|
-|**Job Management**|Content Cell|Content Cell|
-|**Singleton Application**|Content Cell|Content Cell|
+|**Confi. Management**|Config. Server, Consul, Archaius|ConfigMap & Secrets|
+|**Service Discovery**|Eureka, Consul|Service & Ingress |
+|**Load Balancing**|Ribbon|Service|
+|**API Gateway**|Zuul|Service & Ingress|
+|**Service Security**|Spring Cloud Security||
+|**Centralized Logging**|ELK Stack (Log Stash)|EFK Stack (Fluentd)|
+|**Centralized Metrics**|Spectator & Atlas|Heapster, Prometheus, Grafana|
+|**Distributed Tracing**|Spring Cloud Sleuth, Zipkin|OpenTracing, Zipkin|
+|**Resilience & Fault Tolerance**|Hystrix, Turbine & Ribbon|Heakth Checks & resource isolation|
+|**Auto Scaling & Self Healing**||Heal Checks, Self Healing, Autoscaling|
+|**Packaging, Dep., & Scheduling**|Spring Boot|Docker/Rkt, Scheduler & Deployment|
+|**Job Management**|Spring batch|Jobs & Scheduled Jobs|
+|**Singleton Application**|Spring Cloud Cluster|Pods|
