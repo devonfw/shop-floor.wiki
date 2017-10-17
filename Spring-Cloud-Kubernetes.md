@@ -5,8 +5,6 @@ The purpose of the present document is to provide a high level description _(com
 
 ## Additional documentation
 
-# Main concerns
-
 # High level technology mapping
 |CONCERN|Spring Cloud & Netflix OSS|Kubernetes|
 |-|-|-|
@@ -24,3 +22,20 @@ The purpose of the present document is to provide a high level description _(com
 |**Packaging, Dep., & Scheduling**|Spring Boot|Docker/Rkt, Scheduler & Deployment|
 |**Job Management**|Spring batch|Jobs & Scheduled Jobs|
 |**Singleton Application**|Spring Cloud Cluster|Pods|
+## Additional considerations to take into consideration regarding calls between services
+- Adaptive routing / client side load balancing
+- Automatic retries
+- Timeout controls
+- back pressure
+- Rate limiting
+- Metrics/stats collection
+- Tracing
+- A/B testing / traffic shaping / request shadowing
+- Service refactoring / request shadowing
+- Service deadline/timeout enforcement across service calls
+- Security between services
+- Edge gateway/router
+- Surgical / fine / per-request routing
+- Forced service isolation / outlier detection
+- Fault injection (ie, injecting delays? dropping ingress/egress packets?)
+- Internal releases/dark launches
