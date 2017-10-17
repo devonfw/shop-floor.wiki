@@ -16,6 +16,7 @@ _[TODO]_
 - [Spring Cloud Netflix](https://cloud.spring.io/spring-cloud-netflix/)
 - [Spring Cloud Kubernetes](https://github.com/spring-cloud-incubator/spring-cloud-kubernetes#ribbon-discovery-in-kubernetes)
 - [Kubernetes Ingress Resources](https://kubernetes.io/docs/concepts/services-networking/ingress/)
+- [Kubernetes DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
 - [Client-side vs Server-side Load Balancing](https://devcentral.f5.com/articles/client-side-vs-server-side-load-balancing)
 - [Avoiding Bottlenecks with a Client-Side Load Balancer for Microservices](https://thenewstack.io/baker-street-avoiding-bottlenecks-with-a-client-side-load-balancer-for-microservices/)
 - [Devon Framework Microservices](https://github.com/devonfw/devon-guide/wiki/devon-microservices)
@@ -36,7 +37,7 @@ _[TODO]_
 |**Centralized Logging**|ELK Stack (Log Stash)|EFK Stack (Fluentd)|
 |**Centralized Metrics**|Spectator & Atlas|Heapster, Prometheus, Grafana|
 |**Distributed Tracing**|Spring Cloud Sleuth, Zipkin|OpenTracing, Zipkin|
-|**Resilience & Fault Tolerance**|Hystrix, Turbine & Ribbon|Heakth Checks & resource isolation|
+|**Resilience & Fault Tolerance**|Hystrix, Turbine & Ribbon|Health Checks & resource isolation|
 |**Auto Scaling & Self Healing**||Heal Checks, Self Healing, Autoscaling|
 |**Packaging, Dep., & Scheduling**|Spring Boot|Docker/Rkt, Scheduler & Deployment|
 |**Job Management**|Spring batch|Jobs & Scheduled Jobs|
@@ -44,13 +45,27 @@ _[TODO]_
 
 ## Spring Cloud Kubernetes & Kubernetes
 
+|CONCERN|Spring Cloud & Netflix OSS|Kubernetes|
+|-|-|-|
+||||
+|**Config. Management**|`ConfigMapPropertySource`, `SecretsPropertySource`, Archaius|ConfigMap & Secrets|
+|**Service Discovery**|`DiscoveryClient`|Service & Ingress |
+|**Resilience & Fault Tolerance**|HealthIndicator|Health Checks & resource isolation|
+
+### Config. Management
+#### Properties
+#### Secrets
+#### Profiling
+
 ### Service Discovery
 
 From **inside** the cluster, Spring provides the `DiscoveryClient` implementation, which allows querying Kubernetes **Services by name** _(Notice that a Kubernetes **Service** is a logical agrupation of pods under the same IP and is exposed as a collection of endpoints to the applications/containers running as pods)_
 
-Notice that, in order to allow this `DiscoveryClient` to work properly, the Kubernetes DNS service must be up & running in the Kubernetes cluster, so that every pods/container is able to resolve service names.
+Notice that, in order to allow this `DiscoveryClient` to work properly, the Kubernetes DNS service must be up & running in the Kubernetes cluster, so that every pods/container is able to resolve service names (see [Kubernetes DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)).
 
-The `DicoveryClient` can be easly used just by adding the maven dependency
+The `DicoveryClient` can be easly used just by
+
+- **1st** addin the maven dependency
 
 ```xml
 <dependency>
@@ -59,12 +74,34 @@ The `DicoveryClient` can be easly used just by adding the maven dependency
     <version>${latest.version}</version>
 </dependency>
 ```
-and autowiring the bean
+- **2nd** autowiring the bean
 
 ```java
 @Autowire
 private DiscoveryClient discoveryClient;
 ```
+- **3rd** setting the appropriate service instance name in the property
+```
+sprint.application.name
+```
+The `DiscoveryClient` can be disable with the property
+```
+spring.cloud.kubernetes.discovery.enabled=false
+```
+in which case, the discovery of the services would be carried out through the default Kubernetes Service.
+
+Having the endpoints of a service in the client application/container allows the capability of Client-side load balancing.
+
+From **outside** the Kubernetes client, the service discovery is still responsibility of Ingress (see [Kubernetes Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)).
+
+#### Doubts/open points:
+- Does the `DiscoveryClient` return list of services matching a name _(or pattern)_?
+- Does the `DiscoveryClient` return list of all endpoints of a particular service?
+- How the behavior is in case of discovering several different services? Does the `DiscoveryClient` maintain a _common single list_ of endpoints of all the services?
+- In case of client-side load balancing, what should be the appropriate algorithm/method to determine which endpoint to target?
+- A/B testing?
+
+### Resilience & Fault Tolerance
 
 # Additional concerns
 
