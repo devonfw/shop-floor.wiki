@@ -46,11 +46,11 @@ _[TODO]_
 
 ### Service Discovery
 
-From **inside** the cluster, Spring provides the ´DiscoveryClient´ implementation, which allows querying Kubernetes **Services by name** _(Notice that a Kubernetes **Service** is a logical agrupation of pods under the same IP and is exposed as a collection of endpoints to the applications/containers running as pods)_
+From **inside** the cluster, Spring provides the `DiscoveryClient` implementation, which allows querying Kubernetes **Services by name** _(Notice that a Kubernetes **Service** is a logical agrupation of pods under the same IP and is exposed as a collection of endpoints to the applications/containers running as pods)_
 
-Notice that, in order to allow this ´DiscoveryClient´ to work properly, the Kubernetes DNS service must be up & running in the Kubernetes cluster, so that every pods/container is able to resolve service names.
+Notice that, in order to allow this `DiscoveryClient` to work properly, the Kubernetes DNS service must be up & running in the Kubernetes cluster, so that every pods/container is able to resolve service names.
 
-The ´DicoveryClient´ can be easly used just by adding the maven dependency
+The `DicoveryClient` can be easly used just by adding the maven dependency
 
 ```xml
 <dependency>
