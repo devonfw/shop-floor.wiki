@@ -51,6 +51,7 @@ From **inside** the cluster, Spring provides the ´DiscoveryClient´ implementat
 Notice that, in order to allow this ´DiscoveryClient´ to work properly, the Kubernetes DNS service must be up & running in the Kubernetes cluster, so that every pods/container is able to resolve service names.
 
 The ´DicoveryClient´ can be easly used just by adding the maven dependency
+
 ´´´xml
 <dependency>
     <groupId>org.springframework.cloud</groupId>
@@ -59,6 +60,7 @@ The ´DicoveryClient´ can be easly used just by adding the maven dependency
 </dependency>
 ´´´
 and autowiring the bean
+
 ´´´java
 @Autowire
 private DiscoveryClient discoveryClient;
