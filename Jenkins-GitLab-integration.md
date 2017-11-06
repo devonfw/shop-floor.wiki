@@ -94,6 +94,6 @@ In the case of the local example, could be like this:
 
 After all those steps you shoul have a result similar to this in your Pipeline:
 
-![](./images/jenkins-gitlab/jenkins-pipeline-result.png)
+![./images/jenkins-gitlab/jenkins-pipeline-result.png](./images/jenkins-gitlab/jenkins-pipeline-result.png)
 
 Enjoy the Continuous Integration! :)

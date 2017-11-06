@@ -8,13 +8,13 @@ Once our project's pipeline is triggered (it could also be triggered in a fancy 
 
 Typically in those integration cases, Jenkins plug-in installations become a **must**. Let's look for some available SonarQube plug-in(s) for Jenkins:
 
-![](./images/jenkins-sonarqube/jenkins-sonarqube-plugin.png)
+![./images/jenkins-sonarqube/jenkins-sonarqube-plugin.png](./images/jenkins-sonarqube/jenkins-sonarqube-plugin.png)
 
 ## 2. SonarQube token
 
 Once installed let's create a **token** in SonarQube so that Jenkins can communicate with it to trigger their Jobs. Once we install SonarQube in our CI/CD machine (ideally a remote machine) let's login with `admin/admin` credentials:
 
-![](./images/jenkins-sonarqube/sonarqube-login.png)
+![./images/jenkins-sonarqube/sonarqube-login.png](./images/jenkins-sonarqube/sonarqube-login.png)
 
 Afterwards, SonarQube itself asks you to create this token we talked about (the name is up to you):
 
