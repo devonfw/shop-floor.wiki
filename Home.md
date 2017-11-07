@@ -1,12 +1,35 @@
 # Devonfw Shop Floor Wiki
 
+[_Under Construction_]
+
+## Deploy Devonfw Projects
+- Indentify deployable artifacts
+    - Angular projects
+    - Java projects
+- Using servers
+    - Devonfw distribution Tomcat software
+    - Install local Tomcat
+    - Install Tomcat in external server
+- Using Docker containers
+    - Server Docker container
+        - NGINX for Angular
+        - Tomcat for Java
+    - Process Docker container
+        - Angular
+        - Java
+- OpenShift (video)
+
 ## DevPortal
-- TODO
+- Prupose
+- Design
+- Deployment in OpenShift cluster
+- Demo of usage against CICD OpenShift cluster
 
-## Docker Solution
-- TODO
+## CICD Environment Docker Solution
+- Isolated services / containers
 
-## OpenShift Solution
+
+## CICD Environment OpenShift Solution
 - BitBucket
     - [BitBucket server setup in OpenShift](BitBucket-Basic-server-setup-in-OpenShift)
     - [Extra configuration](BitBucket-Extra-server-configuration)
