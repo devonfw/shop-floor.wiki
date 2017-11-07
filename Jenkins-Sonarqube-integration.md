@@ -1,6 +1,6 @@
-# Jenkins - Sonarqube integration
+# Jenkins - SonarQube integration
 
-First thing is installing both tools by, for example, Docker or Docker Compose. Then, we have to think about how both tools should collaborate to create a more efficient Continuous Integration process.
+First thing is installing both tools by, for example, Docker or Docker Compose. Then, we have to think about how they should collaborate to create a more efficient Continuous Integration process.
 
 Once our project's pipeline is triggered (it could also be triggered in a fancy way, such as when a merge to the `develop` branch is done).
 
