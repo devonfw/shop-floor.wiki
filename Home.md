@@ -40,8 +40,9 @@
 - [Jenkins - GitLab integration](Jenkins-GitLab-integration)
 - [Jenkins - SonarQube integration](Jenkins-SonarQube-integration)
 
-## Practical cases / CookBook
+## Practical Experiences / CookBook
 - [Spring Cloud Kubernetes](Spring-Cloud-Kubernetes)
 - OpenShift Installation
     - [Install local OpenShift cluster in CentOS](Install-a-local-openshift-on-CentOS)
     - [OpenShift Enterprise Installation](OpenShift-Enterprise-Installation)
+- [Mirabaud CICD environment setup](mirabaud-cicd-environment-setup)
