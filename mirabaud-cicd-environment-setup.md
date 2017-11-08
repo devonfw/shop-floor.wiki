@@ -62,7 +62,7 @@ docker-compose version 1.5.2, build 7240ff3
 
 ## 2. Directories structure
 
-Several directories had been added to organize some files related to docker (like `docker-compose.yml`) and docker volumes for each service. Here's how it look:
+Several directories had been added to organize some files related to docker (like `docker-compose.yml`) and docker volumes for each service. Here's how it looks:
 
 ```
 /home
