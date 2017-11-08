@@ -119,7 +119,7 @@ Several folders have been created to store each service's volumes, `docker-compo
 
 Command:
 ```
-docker run -d -p 8080:8080 -p 50000:50000 --name=mirabaud_jenkins \
+# docker run -d -p 8080:8080 -p 50000:50000 --name=mirabaud_jenkins \
     -v /home/[username]/jenkins/volumes/jenkins_home:/var/jenkins_home \
     jenkins
 ```
@@ -133,7 +133,7 @@ volumes/jenkins_home:/var/jenkins_home
 
 Command:
 ```
-docker run -d -p 9000:9000 -p 9092:9092 --name=mirabaud_sonarqube \
+# docker run -d -p 9000:9000 -p 9092:9092 --name=mirabaud_sonarqube \
     -v /home/[username]/sonarqube/volumes/conf:/opt/sonarqube/conf \
     -v /home/[username]/sonarqube/volumes/data:/opt/sonarqube/data \
     -v /home/[username]/sonarqube/volumes/extensions:/opt/sonarqube/extensions \
@@ -153,7 +153,7 @@ volumes/lib/bundled-plugins:/opt/sonarqube/lib/bundled-plugins
 
 Command:
 ```
-docker run -d -p 8081:8081 --name=mirabaud_nexus\
+# docker run -d -p 8081:8081 --name=mirabaud_nexus\
     -v /home/[username]/nexus/nexus-data:/sonatype-work
     sonatype/nexus
 ```
@@ -167,7 +167,7 @@ volumes/nexus-data/:/sonatype-work
 
 Command:
 ```
-docker run -d -p 8084:8080 --name=mirabaud_crucible \
+# docker run -d -p 8084:8080 --name=mirabaud_crucible \
     -v /home/[username]/crucible/volumes/data:/atlassian/data/crucible
     mswinarski/atlassian-crucible:latest
 ```
