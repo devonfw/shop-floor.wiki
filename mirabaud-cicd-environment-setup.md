@@ -55,6 +55,11 @@ Add it to your `sudo` path:
 
 2. Copy the `docker-compose` file from `/usr/local/bin/` to your `sudo` PATH.
 
+```
+# docker-compose -v
+docker-compose version 1.5.2, build 7240ff3
+```
+
 ## 2. Directories structure
 
 ```
@@ -87,6 +92,18 @@ Add it to your `sudo` path:
         /mattermost
             docker-compose.yml
             /volumes
+                /db
+                    /var
+                        /lib
+                            /postgresql
+                                /data
+                /app
+                    /mattermost
+                        /config
+                        /data
+                        /logs
+                /web
+                    /cert
                 
 ```
 
@@ -256,7 +273,7 @@ volumes/web/cert:/cert:ro
 
 ## 5. Service Integration
 
-All integrations had been done following guides from the **CICD Services Integration**:
+All integrations had been done following **CICD Services Integration** guides:
 
 - [Jenkins - Nexus integration](Jenkins-Nexus-integration)
 - [Jenkins - GitLab integration](Jenkins-GitLab-integration)
