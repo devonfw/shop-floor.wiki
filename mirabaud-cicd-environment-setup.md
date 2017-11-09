@@ -117,32 +117,32 @@ Several folders have been created to store each service's volumes, `docker-compo
 
 ### Jenkins
 
-Command:
+#### Command
 ```
 # docker run -d -p 8080:8080 -p 50000:50000 --name=mirabaud_jenkins \
     -v /home/[username]/jenkins/volumes/jenkins_home:/var/jenkins_home \
     jenkins
 ```
 
-Generate keystore:
+#### Generate keystore
 ```
 keytool -importkeystore -srckeystore server.p12 -srcstoretype pkcs12 -srcalias 1 -destkeystore newserver.jks -deststoretype jks -destalias server
 ```
 
-Start jekins with SSL (TODO: make a docker-compose.yml to this):
+#### Start jekins with SSL (TODO: make a docker-compose.yml for this):
 ```
 sudo docker run -d --name mirabaud_jenkins -v /jenkins:/var/jenkins_home -p 8080:8443 jenkins --httpPort=-1 --httpsPort=8443 --httpsKeyStore=/var/jenkins_home/certs/keystore.jks --httpsKeyStorePassword=Mirabaud2017
 ```
 
 
-Volumes:
+#### Volumes
 ```
 volumes/jenkins_home:/var/jenkins_home                         
 ```
 
 ### SonarQube
 
-Command:
+#### Command
 ```
 # docker run -d -p 9000:9000 -p 9092:9092 --name=mirabaud_sonarqube \
     -v /home/[username]/sonarqube/volumes/conf:/opt/sonarqube/conf \
@@ -152,7 +152,7 @@ Command:
     sonarqube
 ```
 
-Volumes:
+#### Volumes
 ```
 volumes/conf:/opt/sonarqube/conf
 volumes/data:/opt/sonarqube/data
@@ -162,28 +162,28 @@ volumes/lib/bundled-plugins:/opt/sonarqube/lib/bundled-plugins
 
 ### Nexus
 
-Command:
+#### Command
 ```
 # docker run -d -p 8081:8081 --name=mirabaud_nexus\
     -v /home/[username]/nexus/nexus-data:/sonatype-work
     sonatype/nexus
 ```
 
-Volumes:
+#### Volumes
 ```
 volumes/nexus-data/:/sonatype-work                         
 ```
 
 ### Atlassian Crucible
 
-Command:
+#### Command
 ```
 # docker run -d -p 8084:8080 --name=mirabaud_crucible \
     -v /home/[username]/crucible/volumes/data:/atlassian/data/crucible
     mswinarski/atlassian-crucible:latest
 ```
 
-Volumes:
+#### Volumes
 ```
 volumes/data:/atlassian/data/crucible                                                   
 ```
@@ -195,7 +195,7 @@ Both Services had been deploying by using the `# docker-compose up -d` command f
 
 ### GitLab
 
-`docker-compose.yml`:
+#### `docker-compose.yml`
 ```
 mirabaud:
     image: 'gitlab/gitlab-ce:latest'
@@ -208,7 +208,7 @@ mirabaud:
             - '/home/[username]/gitlab/volumes/var/opt:/var/opt/gitlab'
 ```
 
-Command (docker):
+#### Command (docker)
 ```
 docker run -d -p 8888:80 --name=mirabaud_gitlab \
     -v /home/[username]/gitlab/volumes/etc/gitlab/:/etc/gitlab \
@@ -217,7 +217,7 @@ docker run -d -p 8888:80 --name=mirabaud_gitlab \
     gitlab/gitlab-ce
 ```
 
-Volumes:
+#### Volumes
 ```
 volumes/etc/gitlab:/etc/gitlab
 volumes/var/opt:/var/log/gitlab
@@ -226,7 +226,7 @@ volumes/var/log:/var/log/gitlab
 
 ### Mattermost
 
-`docker-compose.yml`:
+#### `docker-compose.yml`:
 ```
 db:
   image: mattermost/mattermost-prod-db
@@ -267,27 +267,37 @@ web:
     - /etc/localtime:/etc/localtime:ro
 ```
 
+#### SSL Certificate
+
 How to generate the certificates:
 
-Get the crt and key from CA or generate a new one self-signed. Then:
+Get the **crt** and **key** from CA or **generate a new one self-signed**. Then:
 
 ```
-# create the p12 keystore
-openssl pkcs12 -export -in cert.crt -inkey mycert.key -out certkeystore.p12
+// 1. create the p12 keystore
+# openssl pkcs12 -export -in cert.crt -inkey mycert.key -out certkeystore.p12
 
-# export the pem certificate with password
-openssl pkcs12 -in certkeystore.p12 -out cert.pem
+// 2. export the pem certificate with password
+# openssl pkcs12 -in certkeystore.p12 -out cert.pem
 
-# export the pem certificate without password
-openssl rsa -in cert.pem -out key-no-password.pem
+// 3. export the pem certificate without password
+# openssl rsa -in cert.pem -out key-no-password.pem
 ```
 
 SSL:
 
-Copy the cert and the key without password at ./volumes/web/cert/cert.pem and ./volumes/web/cert/key-no-password.pem. Restart the server and the SSL should be enabled at port 8089 using HTTPS.
+Copy the cert and the key without password at:
 
+`./volumes/web/cert/cert.pem` 
 
-Volumes:
+and
+
+`./volumes/web/cert/key-no-password.pem` 
+
+Restart the server and the SSL should be enabled at port **8089** using **HTTPS**.
+
+#### Volumes
+
 ```
 -- db --
 volumes/db/var/lib/postgresql/data:/var/lib/postgresql/data
@@ -311,3 +321,6 @@ All integrations had been done following **CICD Services Integration** guides:
 - [Jenkins - Nexus integration](Jenkins-Nexus-integration)
 - [Jenkins - GitLab integration](Jenkins-GitLab-integration)
 - [Jenkins - SonarQube integration](Jenkins-SonarQube-integration)
+
+## 6. SSL Certification
+
