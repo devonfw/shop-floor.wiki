@@ -124,6 +124,17 @@ Command:
     jenkins
 ```
 
+Generate keystore:
+```
+keytool -importkeystore -srckeystore server.p12 -srcstoretype pkcs12 -srcalias 1 -destkeystore newserver.jks -deststoretype jks -destalias server
+```
+
+Start jekins with SSL (TODO: make a docker-compose.yml to this):
+```
+sudo docker run -d --name mirabaud_jenkins -v /jenkins:/var/jenkins_home -p 8080:8443 jenkins --httpPort=-1 --httpsPort=8443 --httpsKeyStore=/var/jenkins_home/certs/keystore.jks --httpsKeyStorePassword=Mirabaud2017
+```
+
+
 Volumes:
 ```
 volumes/jenkins_home:/var/jenkins_home                         
@@ -255,6 +266,26 @@ web:
     - ./volumes/web/cert:/cert:ro
     - /etc/localtime:/etc/localtime:ro
 ```
+
+How to generate the certificates:
+
+Get the crt and key from CA or generate a new one self-signed. Then:
+
+```
+# create the p12 keystore
+openssl pkcs12 -export -in cert.crt -inkey mycert.key -out certkeystore.p12
+
+# export the pem certificate with password
+openssl pkcs12 -in certkeystore.p12 -out cert.pem
+
+# export the pem certificate without password
+openssl rsa -in cert.pem -out key-no-password.pem
+```
+
+SSL:
+
+Copy the cert and the key without password at ./volumes/web/cert/cert.pem and ./volumes/web/cert/key-no-password.pem. Restart the server and the SSL should be enabled at port 8089 using HTTPS.
+
 
 Volumes:
 ```
