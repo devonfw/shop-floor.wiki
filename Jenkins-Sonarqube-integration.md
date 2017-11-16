@@ -66,3 +66,184 @@ After all this, you should end up having something like this in Jenkins:
 And in SonarQube:
 
 ![](./images/jenkins-sonarqube/sonarqube-project-result.png)
+
+## 7. Changes in a Devonfw project to execute SonarQube tests with Coverage
+
+The plugin used to have Coverage reports in the SonarQube for Devonfw projects is **Jacoco**. There are some changes in the project's parent `pom.xml` that are mandatory to use it.
+
+Inside of the `<properties>` tag:
+
+````xml
+<properties>
+
+    (...)
+
+    <sonar.jacoco.version>3.8</sonar.jacoco.version>
+    <sonar.java.coveragePlugin>jacoco</sonar.java.coveragePlugin>
+    <sonar.core.codeCoveragePlugin>jacoco</sonar.core.codeCoveragePlugin>
+    <sonar.dynamicAnalysis>reuseReports</sonar.dynamicAnalysis>
+    <sonar.language>java</sonar.language>
+    <sonar.java.source>1.7</sonar.java.source>
+    <sonar.junit.reportPaths>target/surefire-reports</sonar.junit.reportPaths>
+    <sonar.jacoco.reportPaths>target/jacoco.exec</sonar.jacoco.reportPaths>
+    <sonar.sourceEncoding>UTF-8</sonar.sourceEncoding>
+    <sonar.exclusions>
+        **/generated-sources/**/*,
+        **io/oasp/mirabaud/general/**/*,
+        **/*Dao.java,
+        **/*Entity.java,
+        **/*Cto.java,
+        **/*Eto.java,
+        **/*SearchCriteriaTo.java,
+        **/*management.java,
+        **/*SpringBootApp.java,
+        **/*SpringBootBatchApp.java,
+        **/*.xml,
+        **/*.jsp
+    </sonar.exclusions>
+    <sonar.coverage.exclusions>
+        **io/oasp/mirabaud/general/**/*,
+        **/*Dao.java,
+        **/*Entity.java,
+        **/*Cto.java,
+        **/*Eto.java,
+        **/*SearchCriteriaTo.java,
+        **/*management.java,
+        **/*SpringBootApp.java,
+        **/*SpringBootBatchApp.java,
+        **/*.xml,
+        **/*.jsp
+    </sonar.coverage.exclusions>
+    <sonar.host.url>http://${YOUR_SONAR_SERVER_URL}/</sonar.host.url>
+    <jacoco.version>0.7.9</jacoco.version>
+
+    <war.plugin.version>3.2.0</war.plugin.version>
+    <assembly.plugin.version>3.1.0</assembly.plugin.version>
+</properties>
+````
+
+Of course, those `sonar` amd `sonar.coverage` can/must be changed to fit with other projects.
+
+Now add the **Jacoco Listener** as a dependency:
+
+````xml
+<dependencies>
+    <dependency>
+        <groupId>org.sonarsource.java</groupId>
+        <artifactId>sonar-jacoco-listeners</artifactId>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+````
+
+Plugin Management declarations:
+
+````xml
+<pluginManagement>
+    <plugins>
+        <plugin>
+            <groupId>org.sonarsource.scanner.maven</groupId>
+            <artifactId>sonar-maven-plugin</artifactId>
+            <version>3.2</version>
+        </plugin>
+        <plugin>
+            <groupId>org.jacoco</groupId>
+            <artifactId>jacoco-maven-plugin</artifactId>
+            <version>${jacoco.version}</version>
+        </plugin>
+    </plugins>
+<pluginManagement>
+````
+
+Plugins:
+
+````xml
+<plugins>
+
+    (...)
+
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>2.20.1</version>
+        <configuration>
+            <argLine>-XX:-UseSplitVerifier -Xmx2048m ${surefireArgLine}</argLine>
+            <testFailureIgnore>false</testFailureIgnore>
+            <useFile>false</useFile>
+            <reportsDirectory>${project.basedir}/${sonar.junit.reportPaths}</reportsDirectory>
+            <argLine>${jacoco.agent.argLine}</argLine>
+            <excludedGroups>${oasp.test.excluded.groups}</excludedGroups>
+            <alwaysGenerateSurefireReport>true</alwaysGenerateSurefireReport>
+            <aggregate>true</aggregate>
+            <properties>
+                <property>
+                    <name>listener</name>
+                    <value>org.sonar.java.jacoco.JUnitListener</value>
+                </property>
+            </properties>
+        </configuration>
+    </plugin>
+    <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <configuration>
+            <argLine>-Xmx128m</argLine>
+            <append>true</append>
+            <propertyName>jacoco.agent.argLine</propertyName>
+            <destFile>${sonar.jacoco.reportPath}</destFile>
+            <excludes>
+                <exclude>**/generated-sources/**/*,</exclude>
+                <exclude>**io/oasp/${PROJECT_NAME}/general/**/*</exclude>
+                <exclude>**/*Dao.java</exclude>
+                <exclude>**/*Entity.java</exclude>
+                <exclude>**/*Cto.java</exclude>
+                <exclude>**/*Eto.java</exclude>
+                <exclude>**/*SearchCriteriaTo.java</exclude>
+                <exclude>**/*management.java</exclude>
+                <exclude>**/*SpringBootApp.java</exclude>
+                <exclude>**/*SpringBootBatchApp.java</exclude>
+                <exclude>**/*.class</exclude>
+            </excludes>
+        </configuration>
+        <executions>
+            <execution>
+                <id>prepare-agent</id>
+                <phase>initialize</phase>
+                <goals>
+                    <goal>prepare-agent</goal>
+                </goals>
+                <configuration>
+                    <destFile>${sonar.jacoco.reportPath}</destFile>
+                    <append>true</append>
+                </configuration>
+            </execution>
+            <execution>
+                <id>report-aggregate</id>
+                <phase>verify</phase>
+                <goals>
+                    <goal>report-aggregate</goal>
+                </goals>
+            </execution>
+            <execution>
+                <id>jacoco-site</id>
+                <phase>verify</phase>
+                <goals>
+                    <goal>report</goal>
+                </goals>
+            </execution>
+        </executions>
+    </plugin>
+</plugins>
+````
+
+## Jenkins SonarQube execution
+
+If the previous configuration is already setup, once Jenkins execute the sonar maven plugin, it will automatically execute coverage as well.
+
+This is an example of a block of code from a devonfw project's `Jenkinsfile`:
+
+````groovy
+    withMaven(globalMavenSettingsConfig: 'YOUR_GLOBAL_MAVEN_SETTINGS', jdk: 'OpenJDK 1.8', maven: 'Maven_3.3.9') {
+        sh "mvn sonar:sonar -Dsonar.login=[USERNAME] -Dsonar.password=[PASSWORD]"
+    }
+````
