@@ -2,6 +2,22 @@
 
 [_Under Construction_]
 
+## [Devonfw Shop Floor 4 Production Line](devonfw-shop-floor-4-production-line)
+
+## [Devonfw Shop Floor 4 Docker](devonfw-shop-floor-4-docker)
+    - [Service Integration]()
+    - [docker-compose.yml]()
+
+## [Devonfw Shop Floor 4 OpenShift](devonfw-shop-floor-4-openshift)
+    - [Team Portal]()
+    - [Usage]()
+    - Individual Services
+        - BitBucket
+            - [Server setup in OpenShift](BitBucket-Basic-server-setup-in-OpenShift)
+            - [Extra configuration](BitBucket-Extra-server-configuration)
+        - [Selenium Basic Grid](Selenium-Basic-Grid-setup-in-OpenShift)
+
+
 ## Deploy Devonfw Projects
 - Indentify deployable artifacts
     - Angular projects
