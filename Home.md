@@ -1,24 +1,23 @@
 # Devonfw Shop Floor Wiki
 
-[_Under Construction_]
+![](./images/devonfw-shop-floor-arch.png)
 
 ## [Devonfw Shop Floor 4 Production Line](devonfw-shop-floor-4-production-line)
 
 ## [Devonfw Shop Floor 4 Docker](devonfw-shop-floor-4-docker)
-    - [Service Integration]()
-    - [docker-compose.yml]()
+- [Service Integration](devonfw-shop-floor-4-docker-service-integration)
+- [docker-compose.yml](https://github.com/devonfw/devonfw-shop-floor/blob/master/dsf4docker/docker-compose.yml)
 
 ## [Devonfw Shop Floor 4 OpenShift](devonfw-shop-floor-4-openshift)
-    - [Team Portal]()
-    - [Usage]()
-    - Individual Services
-        - BitBucket
-            - [Server setup in OpenShift](BitBucket-Basic-server-setup-in-OpenShift)
-            - [Extra configuration](BitBucket-Extra-server-configuration)
-        - [Selenium Basic Grid](Selenium-Basic-Grid-setup-in-OpenShift)
+- [Team Portal]()
+- [Usage]()
+- Custom Services
+- BitBucket
+    - [Server setup in OpenShift](BitBucket-Basic-server-setup-in-OpenShift)
+    - [Extra configuration](BitBucket-Extra-server-configuration)
+- [Selenium Basic Grid](Selenium-Basic-Grid-setup-in-OpenShift)
 
-
-## Deploy Devonfw Projects
+<!-- ## Deploy Devonfw Projects
 - Indentify deployable artifacts
     - Angular projects
     - Java projects
@@ -33,9 +32,9 @@
     - Process Docker container
         - Angular
         - Java
-- OpenShift (video)
+- OpenShift (video) -->
 
-## DevPortal
+<!-- ## DevPortal
 - Prupose
 - Design
 - Deployment in OpenShift cluster
@@ -61,4 +60,4 @@
 - OpenShift Installation
     - [Install local OpenShift cluster in CentOS](Install-a-local-openshift-on-CentOS)
     - [OpenShift Enterprise Installation](OpenShift-Enterprise-Installation)
-- [Mirabaud CICD environment setup](mirabaud-cicd-environment-setup)
+- [Mirabaud CICD environment setup](mirabaud-cicd-environment-setup) -->
