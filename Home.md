@@ -12,10 +12,10 @@
 - [Team Portal]()
 - [Usage]()
 - Custom Services
-- BitBucket
-    - [Server setup in OpenShift](BitBucket-Basic-server-setup-in-OpenShift)
-    - [Extra configuration](BitBucket-Extra-server-configuration)
-- [Selenium Basic Grid](Selenium-Basic-Grid-setup-in-OpenShift)
+    - BitBucket
+        - [Server setup in OpenShift](BitBucket-Basic-server-setup-in-OpenShift)
+        - [Extra configuration](BitBucket-Extra-server-configuration)
+    - [Selenium Basic Grid](Selenium-Basic-Grid-setup-in-OpenShift)
 
 <!-- ## Deploy Devonfw Projects
 - Indentify deployable artifacts
