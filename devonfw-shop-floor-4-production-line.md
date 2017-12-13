@@ -1,4 +1,7 @@
-# devonfw-shop-floor 4 Production Line
+
+![](./images/dsf4pl/logo.png)
+
+The **Production Line Project** is a set of server-side collaboration tools for **Capgemini engagements**. It has been developed for supporting project engagements with individual tools like issue tracking, continuous integration, continuous deployment, documentation, binary storage and much more!
 
 ![](./images/dsf4pl/pl-instance-arch.png)
 
