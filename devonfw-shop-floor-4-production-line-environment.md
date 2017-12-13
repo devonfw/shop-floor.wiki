@@ -1,4 +1,6 @@
-## 1. Install needed Tools (Maven)
+## 1. Install needed Tools
+
+### 1.1 Maven
 
 Before running any kind of Jenkins Job related to Devonfw, it is mandatory to provide our instance with the needed tools that they’re going to use. In this case, two versions of Maven: 3.3.3 and 3.3.9. If they are already installed, you can skip this step. These tools can be installed via the Jenkins’ **Maven plugin or via Custom Tool**.
 
@@ -6,9 +8,39 @@ Before running any kind of Jenkins Job related to Devonfw, it is mandatory to pr
 
 In the main Jenkins view, go to **Manage Plugins** inside of **Manage Jenkins**, and look for the **Maven Integration plugin**. If it’s not installed, do it.
 
+![](./images/dsf4pl/maven-plugin.png)
+
 - Maven as a Custom Tool
 
 Inside of Manage Jenkins as well, go to **Global Tool Configuration**. Click on **Custom tool**, and check what it is there. It is another way of installing some tools. For example, the **Angular CLI** has no Jenkins plugin, so it can be installed that way.
+
+### 1.2 NodeJS LTS
+
+First, install the `NodeJS Plugin` from the **Manage Plugins** section of the Jenkins management menu. Then, go to **Global Tool configuration** and install the LTS version of NodeJS like this:
+
+![](./images/dsf4pl/nodejs-plugin.png)
+
+### 1.3 Chrome Headless
+
+This headless browser would let us to execute Karma tests (Angular tests) in Jenkins. As Jenkins has no plugins for it, it's necessary to install it as a **Custom Tool**:
+
+![](./images/dsf4pl/custom-tool-chrome-headless.png)
+
+Shell Command:
+
+```bash
+if ! which google-chrome > /dev/null; then
+sudo su << EOF
+wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add -
+echo "deb http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list
+apt-get update && apt-get -y install google-chrome-stable
+EOF
+fi
+```
+
+Tool Home:
+
+`/opt/chrome`
 
 ## 2. Create Devonfw credentials
 
