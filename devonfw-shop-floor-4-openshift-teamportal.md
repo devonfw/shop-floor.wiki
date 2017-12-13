@@ -4,7 +4,7 @@ The **Team Portal** is an Angular application that serves as entry point for the
 
 The development is intended to follow this original design:
 
-![](./images/dsf4openshift/devportal.png)
+![](./images/dsf4openshift/devportal.PNG)
 
 ## My Apps
 
