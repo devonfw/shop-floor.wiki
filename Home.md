@@ -1,8 +1,9 @@
 # Devonfw Shop Floor Wiki
 
-![](./images/devonfw-shop-floor-arch.png)
 
 ## [Devonfw Shop Floor 4 Production Line](devonfw-shop-floor-4-production-line)
+- [Instance set up](devonfw-shop-floor-4-production-line)
+- [Jenkinsfile(s)](devonfw-shop-floor-4-production-line-jenkinsfiles)
 
 ## [Devonfw Shop Floor 4 Docker](devonfw-shop-floor-4-docker)
 - [Service Integration](devonfw-shop-floor-4-docker-service-integration)
@@ -16,6 +17,8 @@
         - [Server setup in OpenShift](BitBucket-Basic-server-setup-in-OpenShift)
         - [Extra configuration](BitBucket-Extra-server-configuration)
     - [Selenium Basic Grid](Selenium-Basic-Grid-setup-in-OpenShift)
+
+![](./images/devonfw-shop-floor-arch.png)
 
 <!-- ## Deploy Devonfw Projects
 - Indentify deployable artifacts
