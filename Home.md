@@ -1,6 +1,3 @@
-# Devonfw Shop Floor Wiki
-
-
 ## [Devonfw Shop Floor 4 Production Line](devonfw-shop-floor-4-production-line)
 - [Instance set up](devonfw-shop-floor-4-production-line)
 - [Jenkinsfile(s)](devonfw-shop-floor-4-production-line-jenkinsfiles)
