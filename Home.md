@@ -1,5 +1,5 @@
 ## [Devonfw Shop Floor 4 Production Line](devonfw-shop-floor-4-production-line)
-- [Instance set up](devonfw-shop-floor-4-production-line)
+- [Instance set up](devonfw-shop-floor-4-production-line-environment)
 - [Jenkinsfile(s)](devonfw-shop-floor-4-production-line-jenkinsfiles)
 
 ## [Devonfw Shop Floor 4 Docker](devonfw-shop-floor-4-docker)
@@ -7,8 +7,8 @@
 - [docker-compose.yml](https://github.com/devonfw/devonfw-shop-floor/blob/master/dsf4docker/docker-compose.yml)
 
 ## [Devonfw Shop Floor 4 OpenShift](devonfw-shop-floor-4-openshift)
-- [Team Portal]()
-- [Usage]()
+- [First setps](devonfw-shop-floor-4-openshift-firststeps)
+- [Team Portal](devonfw-shop-floor-4-openshift-teamportal)
 - Custom Services
     - BitBucket
         - [Server setup in OpenShift](BitBucket-Basic-server-setup-in-OpenShift)
