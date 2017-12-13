@@ -37,3 +37,8 @@ All services will be accessible via the `nginx-proxy` service (also included in 
 ## 3. Jenkinsfile(s)
 
 After the correct set up following the documentation, [both 2 Jenkinsfile(s)](https://github.com/devonfw/devonfw-shop-floor/tree/master/dsf4pl/jenkins) for the **devonfw shop floor 4 Production Line** would also fit into your new Docker environment.
+
+
+# Continue reading...
+- [Service Integration](devonfw-shop-floor-4-docker-service-integration)
+- [docker-compose.yml](https://github.com/devonfw/devonfw-shop-floor/blob/master/dsf4docker/docker-compose.yml)

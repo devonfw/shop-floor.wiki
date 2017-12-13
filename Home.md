@@ -1,3 +1,5 @@
+![](./images/devonfw-shop-floor-arch.png)
+
 ## [Devonfw Shop Floor 4 Production Line](devonfw-shop-floor-4-production-line)
 - [Instance set up](devonfw-shop-floor-4-production-line-environment)
 - [Jenkinsfile(s)](devonfw-shop-floor-4-production-line-jenkinsfiles)
@@ -15,7 +17,6 @@
         - [Extra configuration](BitBucket-Extra-server-configuration)
     - [Selenium Basic Grid](Selenium-Basic-Grid-setup-in-OpenShift)
 
-![](./images/devonfw-shop-floor-arch.png)
 
 <!-- ## Deploy Devonfw Projects
 - Indentify deployable artifacts

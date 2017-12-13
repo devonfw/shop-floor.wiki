@@ -42,3 +42,15 @@ This is the file that must be included in the root directory of the project you'
 # Architecture
 
 ![](./images/dsf4openshift/arch.png)
+
+--
+
+# Continue reading...
+
+- [First setps](devonfw-shop-floor-4-openshift-firststeps)
+- [Team Portal](devonfw-shop-floor-4-openshift-teamportal)
+- Custom Services
+    - BitBucket
+        - [Server setup in OpenShift](BitBucket-Basic-server-setup-in-OpenShift)
+        - [Extra configuration](BitBucket-Extra-server-configuration)
+    - [Selenium Basic Grid](Selenium-Basic-Grid-setup-in-OpenShift)

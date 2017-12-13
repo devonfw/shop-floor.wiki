@@ -16,7 +16,7 @@ The **devonfw-shop-floor 4 Production Line** is intended to offer two different 
 
 ![](./images/dsf4pl/assets.png)
 
-Links:
+# Continue reading...
 
 - [Documentation](devonfw-shop-floor-4-production-line-environment)
 - [Jenkinsfile(s)](devonfw-shop-floor-4-production-line-jenkinsfiles)
