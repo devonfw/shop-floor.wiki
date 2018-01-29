@@ -9,7 +9,7 @@
 - [docker-compose.yml](https://github.com/devonfw/devonfw-shop-floor/blob/master/dsf4docker/docker-compose.yml)
 
 ## [Devonfw Shop Floor 4 OpenShift](devonfw-shop-floor-4-openshift)
-- [First setps](devonfw-shop-floor-4-openshift-firststeps)
+- [First steps](devonfw-shop-floor-4-openshift-firststeps)
 - [Team Portal](devonfw-shop-floor-4-openshift-teamportal)
 - Custom Services
     - BitBucket
@@ -36,7 +36,7 @@
 - OpenShift (video) -->
 
 <!-- ## DevPortal
-- Prupose
+- Purpose
 - Design
 - Deployment in OpenShift cluster
 - Demo of usage against CICD OpenShift cluster
