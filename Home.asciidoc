@@ -1,23 +1,24 @@
-![](./images/devonfw-shop-floor-arch.png)
+image::./images/devonfw-shop-floor-arch.png[]
 
-## [Devonfw Shop Floor 4 Production Line](devonfw-shop-floor-4-production-line)
-- [Instance set up](devonfw-shop-floor-4-production-line-environment)
-- [Jenkinsfile(s)](devonfw-shop-floor-4-production-line-jenkinsfiles)
+== link:devonfw-shop-floor-4-production-line[Devonfw Shop Floor 4 Production Line]
 
-## [Devonfw Shop Floor 4 Docker](devonfw-shop-floor-4-docker)
-- [Service Integration](devonfw-shop-floor-4-docker-service-integration)
-- [docker-compose.yml](https://github.com/devonfw/devonfw-shop-floor/blob/master/dsf4docker/docker-compose.yml)
+* link:devonfw-shop-floor-4-production-line-environment[Instance set up]
+* link:devonfw-shop-floor-4-production-line-jenkinsfiles[Jenkinsfile(s)]
 
-## [Devonfw Shop Floor 4 OpenShift](devonfw-shop-floor-4-openshift)
-- [First steps](devonfw-shop-floor-4-openshift-firststeps)
-- [Team Portal](devonfw-shop-floor-4-openshift-teamportal)
-- Custom Services
-    - BitBucket
-        - [Server setup in OpenShift](BitBucket-Basic-server-setup-in-OpenShift)
-        - [Extra configuration](BitBucket-Extra-server-configuration)
-    - [Selenium Basic Grid](Selenium-Basic-Grid-setup-in-OpenShift)
+== link:devonfw-shop-floor-4-docker[Devonfw Shop Floor 4 Docker]
+* link:devonfw-shop-floor-4-docker-service-integration[Service Integration]
+* link:https://github.com/devonfw/devonfw-shop-floor/blob/master/dsf4docker/docker-compose.yml[docker-compose.yml]
 
+== link:devonfw-shop-floor-4-openshift[Devonfw Shop Floor 4 OpenShift]
+* link:devonfw-shop-floor-4-openshift-firststeps[First steps]
+* link:devonfw-shop-floor-4-openshift-teamportal[Team Portal]
+* Custom Services
+    ** BitBucket
+        *** link:BitBucket-Basic-server-setup-in-OpenShift[Server setup in OpenShift]
+        *** link:BitBucket-Extra-server-configuration[Extra configuration]
+    ** link:Selenium-Basic-Grid-setup-in-OpenShift[Selenium Basic Grid]
 
+////
 <!-- ## Deploy Devonfw Projects
 - Indentify deployable artifacts
     - Angular projects
@@ -62,3 +63,4 @@
     - [Install local OpenShift cluster in CentOS](Install-a-local-openshift-on-CentOS)
     - [OpenShift Enterprise Installation](OpenShift-Enterprise-Installation)
 - [Mirabaud CICD environment setup](mirabaud-cicd-environment-setup) -->
+////

@@ -1,7 +1,9 @@
-# OpenShift Enterprise Installation
-```
+= OpenShift Enterprise Installation
+
+[source]
+----
 # INFORMACION
-# --------------------------------------------------------------------------------------------------------
+#--------------------------------------------------------------------------------------------------------
 #
 #    
 #
@@ -75,7 +77,7 @@
 # NODOS
 # Setear nombres de máquinas
 
-```
+----
 
 `#MASTER`
 
@@ -103,9 +105,9 @@
     systemctl restart systemd-hostnamed
 
 
-# BASTION:
+= BASTION:
 
-# Configurar /etc/hosts
+= Configurar /etc/hosts
 
 `$ cat <<EOF > /etc/hosts`
 
@@ -129,15 +131,20 @@ EOF
 ```
 
 
-## COMPARTIR CLAVES
+== COMPARTIR CLAVES
+[source]
+----
 ssh-keygen -f /root/.ssh/id_rsa -N ''
 cat /root/.ssh/id_rsa.pub >> /root/.ssh/authorized_keys
 echo StrictHostKeyChecking no >> /etc/ssh/ssh_config
 ssh master  "echo StrictHostKeyChecking no >> /etc/ssh/ssh_config"
 for node in master node1 node2 node3 infra bastion; do  ssh-copy-id root@$node; done
+----
 
 
-## PREPARAR IPTABLES
+== PREPARAR IPTABLES
+[source]
+----
 yum install -y wget git net-tools bind-utils iptables-services bridge-utils bash-completion kexec-tools sos psacct ansible screen;
 yum update -y;
 yum install -y iptables-services
@@ -146,10 +153,12 @@ systemctl enable iptables
 systemctl stop firewalld
 systemctl start iptables
 iptables -I INPUT 1 -p tcp --dport 53 -s 0.0.0.0/0 -j ACCEPT ; iptables -I INPUT 1 -p udp --dport 53 -s 0.0.0.0/0 -j ACCEPT ; iptables-save > /etc/sysconfig/iptables
+----
 
-## MONTAR SERVIDOR DNS
+== MONTAR SERVIDOR DNS
 
-```
+[source]
+----
 export GUID=`hostname|cut -f2 -d-|cut -f1 -d.`
 export guid=`hostname|cut -f2 -d-|cut -f1 -d.`
 domain=internalarqval.es.capgemini.com
@@ -212,14 +221,15 @@ iptables-save > /etc/sysconfig/iptables
 systemctl enable named
 systemctl start named
 
-```
+----
 
-## PREPARAR ANSIBLE
+== PREPARAR ANSIBLE
 
 
 `cat << EOF > /etc/ansible/hosts`
 
-```
+[source]
+----
 
 [masters]
 master.arqval.es.capgemini.com ansible_ssh_host=10.80.89.150
@@ -232,11 +242,12 @@ node2.arqval.es.capgemini.com
 node3.arqval.es.capgemini.com
 EOF
 
-```
+----
 
-## INSTALAR COMUNES
+== INSTALAR COMUNES
 
-```
+[source]
+----
 ansible nodes -m copy -a 'src=hosts dest=/etc/hosts'
 
 ansible nodes -a "nmcli con mod ens192 +ipv4.dns 10.68.55.100 +ipv4.dns 10.80.100.12"
@@ -251,27 +262,29 @@ ansible all -a "yum -y update"
 ansible nodes -m shell -a "yum install -y glusterfs-fuse"
 ansible nodes -m yum -a "name=docker"
 
-```
+----
 
-# CONFIGURAR IPTABLES EN RESTO DE NODOS
+= CONFIGURAR IPTABLES EN RESTO DE NODOS
 
-```
+[source]
+----
 ansible nodes -m shell -a 'yum install -y iptables-services; systemctl mask firewalld; systemctl enable iptables; systemctl stop firewalld; systemctl start iptables'
 
-```
+----
 
-### ========================================================
+=== ========================================================
 
-## PREPARAN LOS VOLUMENES
+== PREPARAN LOS VOLUMENES
 
-```
+[source]
+----
 ansible nodes -m shell -a "systemctl stop docker ; rm -rf /var/lib/docker/*"
+----
 
-```
+= Se añade HD a master (o si existe uno libre mejor).
 
-# Se añade HD a master (o si existe uno libre mejor).
-
-```
+[source]
+----
 
 ansible nodes -m shell -a "systemctl stop docker ; rm -rf /var/lib/docker/*"
 ansible nodes -m copy -a 'dest=/etc/sysconfig/docker-storage-setup content="DEVS=/dev/sdb\nVG=docker-vg\nDATA_SIZE=95%VG\nEXTRA_STORAGE_OPTIONS=\"--storage-opt dm.basesize=3G\""' ;
@@ -281,11 +294,12 @@ ansible nodes -m shell -a "systemctl status docker | grep Active"
 REGISTRY="registry.access.redhat.com";PTH="openshift3"; OSE_VERSION=$(yum info atomic-openshift | grep Version | awk '{print $3}'); ansible 'nodes:!masters:!infranode' -m shell -a " docker pull $REGISTRY/$PTH/ose-deployer:v$OSE_VERSION ; docker pull $REGISTRY/$PTH/ose-sti-builder:v$OSE_VERSION ; docker pull $REGISTRY/$PTH/ose-pod:v$OSE_VERSION ; docker pull $REGISTRY/$PTH/ose-keepalived-ipfailover:v$OSE_VERSION ; docker pull $REGISTRY/$PTH/ruby-20-rhel7 ; docker pull $REGISTRY/$PTH/mysql-55-rhel7 ; docker pull openshift/hello-openshift:v1.2.1 ;"
 REGISTRY="registry.access.redhat.com"; OSE_VERSION=$(yum info atomic-openshift | grep Version | awk '{print $3}'); PTH="openshift3"; ansible infranode.arqval.es.capgemini.com -m shell -a " docker pull $REGISTRY/$PTH/ose-haproxy-router:v$OSE_VERSION ; docker pull $REGISTRY/$PTH/ose-deployer:v$OSE_VERSION ; docker pull $REGISTRY/$PTH/ose-pod:v$OSE_VERSION ; docker pull $REGISTRY/$PTH/ose-docker-registry:v$OSE_VERSION;"
 
-```
+----
 
-# Comienza la instalacion  # BASTION
+= Comienza la instalacion  # BASTION
 
-```
+[source]
+----
 
 yum -y install atomic-openshift-utils
 
@@ -308,17 +322,19 @@ openshift_storage_glusterfs_namespace=glusterfs
 openshift_storage_glusterfs_name=glusterstorageintranondes
 #openshift_hosted_registry_storage_kind=glusterfs
 
-```
+----
 
-# Como nuestro entorno no cumple con los requisitos minimos
+= Como nuestro entorno no cumple con los requisitos minimos
 
-```
+[source]
+----
 openshift_disable_check=disk_availability,memory_availability
-```
+----
 
-# enable ntp on masters to ensure proper failover
+= enable ntp on masters to ensure proper failover
 
-```
+[source]
+----
 openshift_clock_enabled=true
 
 deployment_type=openshift-enterprise
@@ -394,12 +410,13 @@ EOF
 
 ansible-playbook /usr/share/ansible/openshift-ansible/playbooks/byo/config.yml
 
-```
+----
 
 
-# HAPROXY EXTERNO (doc: https://kb.novaordis.com/index.php/HAProxy_Configuration)
+= HAPROXY EXTERNO (doc: https://kb.novaordis.com/index.php/HAProxy_Configuration)
 
-```
+[source]
+----
 
 /etc/haproxy/haproxy.conf
 
@@ -462,27 +479,30 @@ backend oseapps_back
  option httpclose
  server ose_infraproxy_server 10.80.89.154
 
-```
+----
 
 
-# Asignar a adminc como administrador.
+= Asignar a adminc como administrador.
 
-```
+[source]
+----
 oc adm policy add-cluster-role-to-user cluster-admin admin
-```
+----
 
-# Configura el namespace default para que use la region infra.
+= Configura el namespace default para que use la region infra.
 
-```
+[source]
+----
 oc annotate namespace default openshift.io/node-selector='region=infra' --overwrite
-```
+----
 
-# Añadir usuarios de despliegue
+= Añadir usuarios de despliegue
 
-```
+[source]
+----
 [root@master1 ~]# htpasswd -cb /etc/origin/master/htpasswd usuario1 password
 [root@master1 ~]# htpasswd -b /etc/origin/master/htpasswd usuario1 password
-```
+----
 
 
 

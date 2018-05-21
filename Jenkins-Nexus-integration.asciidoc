@@ -1,12 +1,12 @@
-# Jenkins - Nexus integration
+= Jenkins - Nexus integration
 
 Nexus is used to both host dependencies for Devonfw projects to download (common Maven ones, custom ones such as `ojdb` and even Devonfw so-far-IP modules). Moreover, it will host our projects' build artifacts (`.jar`, `.war`, ...) and expose them for us to download, wget and so on. A team should have a bidirectional relation with its Nexus repository.
 
-## 1. Jenkins credentials to access Nexus
+== 1. Jenkins credentials to access Nexus
 
 By default, when Nexus is installed, it contains 3 user credentials for different purposes. The admin ones look like this: `admin/admin123`. There are also other 2: `deployment/deployment123` and `TODO`.
 
-// ADD USER TABLE IMAGE FROM NEXUS
+ // ADD USER TABLE IMAGE FROM NEXUS
 
 In this case, let's use the ones with the greater permissions: `admin/admin123`.
 
@@ -14,19 +14,19 @@ Go to `Credentials > System` (left sidebar of Jenkins) then to `Global credentia
 
 This should be shown in your Jenkins:
 
-![](./images/jenkins-nexus-integration/jenkins-new-nexus-credentials.png)
+image::./images/jenkins-nexus-integration/jenkins-new-nexus-credentials.png[]
 
 Fill the form like this:
 
-![](./images/jenkins-nexus-integration/jenkins-new-nexus-credentials-filled.png)
+image::./images/jenkins-nexus-integration/jenkins-new-nexus-credentials-filled.png[]
 
 And click in OK to create them. Check if the whole thing went as expected:
 
-![](./images/jenkins-nexus-integration/jenkins-new-nexus-credentials-completed.png)
+image::./images/jenkins-nexus-integration/jenkins-new-nexus-credentials-completed.png[]
 
-## 2. Jenkins Maven Settings
+== 2. Jenkins Maven Settings
 
-Those settings are also configured (or maybe not-yet-configured) in our **Devonfw distributions** in:
+Those settings are also configured (or maybe not-yet-configured) in our *Devonfw distributions* in:
 ```
 /${Devonfw-dist-path}
     /software
@@ -37,27 +37,27 @@ Those settings are also configured (or maybe not-yet-configured) in our **Devonf
 
 Go to `Manage Jenkins > Managed files` and select `Add a new Config` in the left sidebar.
 
-![](./images/jenkins-nexus-integration/jenkins-new-maven-settings.png)
+image::./images/jenkins-nexus-integration/jenkins-new-maven-settings.png[]
 
 The ID field will get automatically filled with a unique value if you don't set it up. No problems about that. Click on `Submit` and let's create some Servers Credentials:
 
-![](./images/jenkins-nexus-integration/jenkins-new-maven-settings-servers.png)
+image::./images/jenkins-nexus-integration/jenkins-new-maven-settings-servers.png[]
 
-Those **Server Credentials** will allow Jenkins to access to the different repositories/servers that are going to be declared afterwards.
+Those *Server Credentials* will allow Jenkins to access to the different repositories/servers that are going to be declared afterwards.
 
 Let's create 4 server credentials.
 
-- `my.nexus`: Will serve as general profile for **Maven**.
-- `mynexus.releases`: When a `mvn deploy` process is executed, this will tell **Maven** where to push **releases** to.
-- `mynexus.snapshots`: The same as before, but with **snapshots** instead.
-- `mynexus.central`: Just in case we want to install an specific dependency that is not by default in the Maven Central repository (such as `ojdbc`), Maven will point to it instead.
+* `my.nexus`: Will serve as general profile for *Maven*.
+* `mynexus.releases`: When a `mvn deploy` process is executed, this will tell *Maven* where to push *releases* to.
+* `mynexus.snapshots`: The same as before, but with *snapshots* instead.
+* `mynexus.central`: Just in case we want to install an specific dependency that is not by default in the Maven Central repository (such as `ojdbc`), Maven will point to it instead.
 
-![](./images/jenkins-nexus-integration/jenkins-new-maven-settings-servers-credentials.png)
+image::./images/jenkins-nexus-integration/jenkins-new-maven-settings-servers-credentials.png[]
 
 A more or less complete Jenkins Maven settings would look look like this:
 
-
-```xml
+[source,xml]
+----
 <?xml version="1.0" encoding="UTF-8"?>
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -126,7 +126,7 @@ A more or less complete Jenkins Maven settings would look look like this:
         <activeProfile>my.nexus</activeProfile>
     </activeProfiles>
 </settings>
-```
+----
 
-## 3. Use it in Jenkins Pipelines
+== 3. Use it in Jenkins Pipelines
 
