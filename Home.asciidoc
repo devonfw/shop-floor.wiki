@@ -7,7 +7,6 @@ image::./images/devonfw-shop-floor-arch.png[]
 
 == link:devonfw-shop-floor-4-docker[Devonfw Shop Floor 4 Docker]
 * link:devonfw-shop-floor-4-docker-service-integration[Service Integration]
-* link:https://github.com/devonfw/devonfw-shop-floor/blob/master/dsf4docker/docker-compose.yml[docker-compose.yml]
 
 == link:devonfw-shop-floor-4-openshift[Devonfw Shop Floor 4 OpenShift]
 * link:devonfw-shop-floor-4-openshift-firststeps[First steps]
