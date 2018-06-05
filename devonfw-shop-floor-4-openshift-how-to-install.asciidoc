@@ -4,7 +4,7 @@
 === Install docker
 https://docs.docker.com/engine/installation/linux/docker-ce/debian/#set-up-the-repository
 
-[source,console]
+[source,Shell]
 ----
 $ sudo groupadd docker
 $ sudo usermod -aG docker $USER
@@ -24,7 +24,7 @@ mv openshift-origin-server-v3.7.1-ab0f056-linux-64bit oc
 ////
 
 === Add oc to path
-[source,console]
+[source,Shell]
 ----
 $ export PATH=$PATH:/home/administrador/oc
 ----
@@ -39,14 +39,14 @@ Create file ```/etc/docker/daemon.json``` with the next content:
 }
 ----
 === Download docker images for openshift
-[source,console]
+[source,Shell]
 ----
 $ oc cluster up
 ----
 
 == Install Oc Cluster Wrapper
 To manage easier the cluster persistent, we are going to use oc cluster wrapper.
-[source,console]
+[source,Shell]
 ----
 cd /home/administrador/oc
 wget https://raw.githubusercontent.com/openshift-evangelists/oc-cluster-wrapper/master/oc-cluster
@@ -73,17 +73,17 @@ We must create iptables rules to allow traffic from other machines.
 = How to use Oc Cluster Wrapper
 With oc cluster wrapper we could have a different clusters with different context
 == Cluster up
-[source,console]
+[source,Shell]
 ----
 $ oc-cluster up devonfw-shop-floor --public-hostname X.X.X.X
 ----
 == Cluster down
-[source,console]
+[source,Shell]
 ----
 $ oc-cluster down
 ----
 == Use non-persistent cluster
-[source,console]
+[source,Shell]
 ----
 oc cluster up --image openshift/origin --public-hostname X.X.X.X --routing-suffix apps.X.X.X.X.nip.io
 ----

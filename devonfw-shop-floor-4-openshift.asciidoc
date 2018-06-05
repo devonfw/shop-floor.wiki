@@ -55,7 +55,6 @@ image::./images/dsf4openshift/arch.png[]
 
 = Continue reading...
 
-* link:devonfw-shop-floor-4-openshift[Introduction]
 * link:devonfw-shop-floor-4-openshift-how-to-install[How to install Openshift Origin]
 * link:devonfw-shop-floor-4-openshift-initial-setup[Initial setup]
 ** link:devonfw-shop-floor-4-openshift-s2i[s2i]

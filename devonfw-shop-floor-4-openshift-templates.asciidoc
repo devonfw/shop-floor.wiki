@@ -26,14 +26,14 @@ Now, it's time to create devonfw templates to use this s2i and add it to the bro
 
 To let all user to use this templates in all openshift projects, we should create it in an openshift namespace. To do that, we must log in as an admin.
 
-[source,console]
+[source,Shell]
 ----
 oc create -f https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/templates/devonfw-java-template.json --namespace=openshift
 oc create -f https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/templates/devonfw-angular-template.json --namespace=openshift
 ----
 
 When it finish, remember to logout as an admin and enter with our normal user.
-[source,console]
+[source,Shell]
 ----
 $ oc login
 ----
@@ -45,7 +45,7 @@ To use this templates with openshift, we can override any parameter values defin
 This file must be a list of <name>=<value> pairs. A parameter reference may appear in any text field inside the template items.
 
 *The parameters that we must override are the following*
-[source,console]
+[source,Shell]
 ----
 $ cat paramfile
   APPLICATION_NAME=app-Name
@@ -56,7 +56,7 @@ $ cat paramfile
 ----
 		
 *The following parameters are optional*
-[source,console]
+[source,Shell]
 ----
 $ cat paramfile
   APPLICATION_HOSTNAME=Custom hostname for service routes. Leave blank for default hostname, e.g.: <application-name>.<project>.<default-domain-suffix>,
@@ -66,7 +66,7 @@ $ cat paramfile
 ----
 
 *For example, to deploy My Thai Star Java*
-[source,console]
+[source,Shell]
 ----
 $ cat paramfile
   APPLICATION_NAME="mythaistar-java"
