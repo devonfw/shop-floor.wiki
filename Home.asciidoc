@@ -1,22 +1,30 @@
 image::./images/devonfw-shop-floor-arch.png[]
 
-== link:devonfw-shop-floor-4-production-line[Devonfw Shop Floor 4 Production Line]
+== Devon Shop Floor for Production Line
 
+* link:devonfw-shop-floor-4-production-line[Introduction]
 * link:devonfw-shop-floor-4-production-line-environment[Instance set up]
 * link:devonfw-shop-floor-4-production-line-jenkinsfiles[Jenkinsfile(s)]
 
-== link:devonfw-shop-floor-4-docker[Devonfw Shop Floor 4 Docker]
-* link:devonfw-shop-floor-4-docker-service-integration[Service Integration]
+== Devon Shop Floor for Docker
 
-== link:devonfw-shop-floor-4-openshift[Devonfw Shop Floor 4 OpenShift]
-* link:devonfw-shop-floor-4-openshift-firststeps[First steps]
-* link:devonfw-shop-floor-4-openshift-teamportal[Team Portal]
+* link:devonfw-shop-floor-4-docker[Introduction]
+
+== Devon Shop Floor for Openshift
+
+* link:devonfw-shop-floor-4-openshift[Introduction]
+* link:devonfw-shop-floor-4-openshift-how-to-install[How to install Openshift Origin]
+* link:devonfw-shop-floor-4-openshift-initial-setup[Initial setup]
+** link:devonfw-shop-floor-4-openshift-s2i[s2i]
+** link:devonfw-shop-floor-4-openshift-templates[templates]
+** link:devonfw-shop-floor-4-openshift-customize[Customize Openshift]
+*** link:devonfw-shop-floor-4-openshift-customize-icons[Customize icons]
+*** link:devonfw-shop-floor-4-openshift-customize-catalog[Customize catalog]
 * Custom Services
-    ** BitBucket
-        *** link:BitBucket-Basic-server-setup-in-OpenShift[Server setup in OpenShift]
-        *** link:BitBucket-Extra-server-configuration[Extra configuration]
-    ** link:Selenium-Basic-Grid-setup-in-OpenShift[Selenium Basic Grid]
-
+** BitBucket
+*** link:bitbucket-basic-server-setup-in-openshift[Server setup in OpenShift]
+*** link:bitbucket-extra-server-configuration[Extra configuration]
+** link:selenium-basic-grid-setup-in-openshift[Selenium Basic Gird]
 ////
 <!-- ## Deploy Devonfw Projects
 - Indentify deployable artifacts

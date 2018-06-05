@@ -8,50 +8,63 @@ The complete OpenShift part of the *devonfw-shop-floor* involves several assets 
 
 image::./images/dsf4openshift/assets.png[]
 
-== 1. Documentation
+== Documentation
 
 These docs will serve as a user guide both for cluster admins and developers that actively use the environment.
 
-=== 1.1 Cluster Admins
+=== Cluster Admins
 
 How to set up the OpenShift Origin Cluster:
 
-* Prerequisitesn (tools installed in remote machine)
-* Execute `cluster-initial-setup.sh` script
+* Prerequisites (tools installed in remote machine) link:devonfw-shop-floor-4-openshift-how-to-install[How to install] Openshift Origin.
+* link:devonfw-shop-floor-4-openshift-customize[Customize Openshift] to show the DevonFW in the catalog with icons.
+* Execute https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/initial-setup/initial-setup.sh[initial-setup.sh] script
 * Install all CICD services in the cluster
 
-=== 1.2 Developers
+=== Developers
 
-How to use the complete environment during development, for example, by using the *Team Portal*.
+How to use the complete environment during development.
 
-== 2. OpenShift scripts
+== OpenShift scripts
 
-Both 2 will create the complete environment by creating the cluster, the Devonfw project and add the Team Portal to it and by installing every needed CICD service.
+Both 2 will create the complete environment by creating the cluster, the DevonFW project and by installing every needed CICD service.
 
-== 3. Team Portal
+////
+== Team Portal
 
 The *Team Portal* is an application that it's installed in the cluster with previous scripts that is intended to be use by every user. It contains options of quick-access to all services and an acceleration of the deployment by using this app instead of entering to the OpenShift dashboard and do it by yourself.
+////
 
-== 4. s2i Assets
+== s2i Assets
 
-Those assets will image streams in the cluster to easily and quickly deploy apps on it. Those are used by the *Team Portal* application.
+Those assets will image streams in the cluster to easily and quickly deploy apps on it. Those are used by the *DevonFW* applications.
 
-== 5. openshift.json
+////
+== openshift param file
 
 This is the file that must be included in the root directory of the project you're going to deploy in the OpenShift cluster. It contains parameters that will be used by the *Team Portal* at the time of deployment (usually filled by someone with high role in the team i.e. a Team Leader).
+////
 
+////
 = Architecture
 
 image::./images/dsf4openshift/arch.png[]
+////
 
-\--
+---
 
 = Continue reading...
 
-* link:devonfw-shop-floor-4-openshift-firststeps[First setps]
-* link:devonfw-shop-floor-4-openshift-teamportal[Team Portal]
+* link:devonfw-shop-floor-4-openshift[Introduction]
+* link:devonfw-shop-floor-4-openshift-how-to-install[How to install Openshift Origin]
+* link:devonfw-shop-floor-4-openshift-initial-setup[Initial setup]
+** link:devonfw-shop-floor-4-openshift-s2i[s2i]
+** link:devonfw-shop-floor-4-openshift-templates[templates]
+** link:devonfw-shop-floor-4-openshift-customize[Customize Openshift]
+*** link:devonfw-shop-floor-4-openshift-customize-icons[Customize icons]
+*** link:devonfw-shop-floor-4-openshift-customize-catalog[Customize catalog]
 * Custom Services
-    ** BitBucket
-        *** link:BitBucket-Basic-server-setup-in-OpenShift[Server setup in OpenShift]
-        *** link:BitBucket-Extra-server-configuration[Extra configuration]
-    ** link:Selenium-Basic-Grid-setup-in-OpenShift[Selenium Basic Grid]
+** BitBucket
+*** link:bitbucket-basic-server-setup-in-openshift[Server setup in OpenShift]
+*** link:bitbucket-extra-server-configuration[Extra configuration]
+** link:selenium-basic-grid-setup-in-openshift[Selenium Basic Gird]
