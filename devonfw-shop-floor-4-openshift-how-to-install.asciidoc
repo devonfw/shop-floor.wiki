@@ -71,17 +71,20 @@ We must create iptables rules to allow traffic from other machines.
 ```
 
 = How to use Oc Cluster Wrapper
-With oc cluster wrapper we could have a different clusters with different context
+With oc cluster wrapper we could have a different clusters with different context.
+
 == Cluster up
 [source,Shell]
 ----
 $ oc-cluster up devonfw-shop-floor --public-hostname X.X.X.X
 ----
+
 == Cluster down
 [source,Shell]
 ----
 $ oc-cluster down
 ----
+
 == Use non-persistent cluster
 [source,Shell]
 ----

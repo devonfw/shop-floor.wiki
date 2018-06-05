@@ -5,9 +5,9 @@ This is a guide to customize Openshift cluster.
 == Images Styles
 The icons for templates must measure the same as below or the images don't show right:
 
-- `Openshift logo`: 230px x 40px.
-- `Template logo`: 50px x 50px.
-- `Category logo`: 110px x 36px.
+* `Openshift logo`: 230px x 40px.
+* `Template logo`: 50px x 50px.
+* `Category logo`: 110px x 36px.
 
 == How to use
 
@@ -47,4 +47,5 @@ webconsole-config.yaml: |
 * https://docs.openshift.com/container-platform/latest/install_config/web_console_customization.html#loading-custom-scripts-and-stylesheets[Openshift docs] about customization.
 
 == Old versions
+
 * Customize Openshift for link:devonfw-shop-floor-4-openshift-customize-v3-7[version 3.7].

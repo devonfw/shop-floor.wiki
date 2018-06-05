@@ -1,6 +1,7 @@
 = Customize Openshift Origin v3.7 for DevonFW
 
 This is a guide to customize Openshift cluster. For more informaticon read the next:
+
 * https://docs.openshift.com/container-platform/3.7/install_config/web_console_customization.html#loading-custom-scripts-and-stylesheets[Openshift docs customization] for the version 3.7.
 
 == Images Styles
