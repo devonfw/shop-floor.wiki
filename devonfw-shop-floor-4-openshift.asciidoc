@@ -18,7 +18,7 @@ How to set up the OpenShift Origin Cluster:
 
 * Prerequisites (tools installed in remote machine) link:devonfw-shop-floor-4-openshift-how-to-install[How to install] Openshift Origin.
 * link:devonfw-shop-floor-4-openshift-customize[Customize Openshift] to show the DevonFW in the catalog with icons.
-* Execute https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/initial-setup/initial-setup.sh[initial-setup.sh] script
+* Execute https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/openshift-cluster-setup/initial-setup/initial-setup.sh[initial-setup.sh] script
 * Install all CICD services in the cluster
 
 === Developers

@@ -1,3 +1,5 @@
+// NOT USED IN WIKI, IS OLD CONTENT
+
 = Team Portal
 
 The Team Portal is an application created to facilitate and accelerate several steps of the lifecycle of Devonfw projects.

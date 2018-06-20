@@ -12,9 +12,9 @@ DevonFw Openshift Origin use custom icons, and we need to add it to openshift. M
 
 === Script initial-setup
 
-Download https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/initial-setup/initial-setup.sh[this] script and execute it.
+Download https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/openshift-cluster-setup/initial-setup/initial-setup.sh[this] script and execute it.
 
-More information about what this script does https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/initial-setup#script-initial-setup[here].
+More information about what this script does https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/openshift-cluster-setup/initial-setup#script-initial-setup[here].
 
 == Known issues
 

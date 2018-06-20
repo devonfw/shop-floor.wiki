@@ -25,8 +25,8 @@ $ oc new-project devonfw --display-name='DevonFW' --description='DevonFW Applica
 Now add the builder image configuration and start their build.
 [source,Shell]
 ----
-oc create -f https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/s2i/java/s2i-devonfw-java-imagestream.json --namespace=devonfw
-oc create -f https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/s2i/angular/s2i-devonfw-angular-imagestream.json --namespace=devonfw
+oc create -f https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/openshift-devonfw-deployment/s2i/java/s2i-devonfw-java-imagestream.json --namespace=devonfw
+oc create -f https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/openshift-devonfw-deployment/s2i/angular/s2i-devonfw-angular-imagestream.json --namespace=devonfw
 oc start-build s2i-devonfw-java --namespace=devonfw
 oc start-build s2i-devonfw-angular --namespace=devonfw
 ----
@@ -45,7 +45,7 @@ Now, it's time to create devonfw templates to use this s2i and add it to the bro
 
 == Build All
 
-Use https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/initial-setup/initial-setup.sh[this] script to automatically install and build all image streams. The script also creates templates devonfw-angular and devonfw-java inside the project 'openshift' to be used by everyone.
+Use https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/openshift-cluster-setup/initial-setup/initial-setup.sh[this] script to automatically install and build all image streams. The script also creates templates devonfw-angular and devonfw-java inside the project 'openshift' to be used by everyone.
 
 . Open a bash shell as Administrator
 . Execute shell file: 
@@ -55,7 +55,7 @@ Use https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4open
 $ /PATH/TO/BUILD/FILE/initial-setup.sh
 ----
 
-More information about what this script does https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/initial-setup#script-initial-setup[here].
+More information about what this script does https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/openshift-cluster-setup/initial-setup#script-initial-setup[here].
 
 == Links & References
 

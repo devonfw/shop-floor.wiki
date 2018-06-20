@@ -1,3 +1,5 @@
+// NOT USED IN WIKI, IS OLD CONTENT
+
 These "First steps" for the *OpenShift* solution are specifically something that an **cluster admin** should do. That means, they are only supposed to be done once. These ones include:
 
 == 1. Cluster creation

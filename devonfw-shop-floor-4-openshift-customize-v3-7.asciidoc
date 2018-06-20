@@ -40,7 +40,7 @@ Now we have a file with the configuration of our openshift cluster.
 === Copy all customize files inside the openshift container
 To use our customization of DevonFW Openshift, we need to copy our files inside the openshift container. 
 
-To do this we  need to copy the images, scripts and stylesheets from https://github.com/devonfw/devonfw-shop-floor/tree/master/dsf4openshift/initial-setup/customizeOpenshift[here] inside openshift
+To do this we  need to copy the images, scripts and stylesheets from https://github.com/devonfw/devonfw-shop-floor/tree/master/dsf4openshift/openshift-cluster-setup/initial-setup/customizeOpenshift[here] inside openshift
 container, for example, we could put it all inside a folder called openshift.local.devonfw. On the step one we obtain the name of this container, for this example we assume that it's called origin. Then our images are located inside openshift container and we can see an access it in `/var/lib/origin/openshift.local.devonfw/images`.
 
 [source,Shell]

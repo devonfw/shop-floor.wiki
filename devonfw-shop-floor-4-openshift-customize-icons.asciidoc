@@ -2,7 +2,7 @@
 
 This is a guide to add custom icons into an Openshift cluster.
 
-https://github.com/devonfw/devonfw-shop-floor/tree/master/dsf4openshift/initial-setup/customizeOpenshift/stylesheet[Here] we can find an icons.css example to use the devonfw icons.
+https://github.com/devonfw/devonfw-shop-floor/tree/master/dsf4openshift/openshift-cluster-setup/initial-setup/customizeOpenshift/stylesheet[Here] we can find an icons.css example to use the devonfw icons.
 
 == Images Styles
 The icons for templates must measure the same as below or the images don't show right:
@@ -20,7 +20,7 @@ Openshift cluster draw their icon by the id header-logo, then we only need to ad
 [source,CSS]
 ----
 #header-logo {
-  background-image: url("https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/initial-setup/customizeOpenshift/images/devonfw-openshift.png);
+  background-image: url("https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/openshift-cluster-setup/initial-setup/customizeOpenshift/images/devonfw-openshift.png);
   width: 230px;
   height: 40px;
 }
@@ -32,7 +32,7 @@ To use a custom icon to a template openshift use a class name. Then, we need to 
 [source,CSS]
 ----
 .devonfw-logo {
-  background-image: url("https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/initial-setup/customizeOpenshift/images/devonfw.png");
+  background-image: url("https://raw.githubusercontent.com/devonfw/devonfw-shop-floor/master/dsf4openshift/openshift-cluster-setup/initial-setup/customizeOpenshift/images/devonfw.png");
   width: 50px;
   height: 50px;
 }
@@ -83,6 +83,6 @@ webconsole-config.yaml: |
 	[...]
     extensions:
       stylesheetURLs:
-		- https://cdn.rawgit.com/devonfw/devonfw-shop-floor/master/dsf4openshift/initial-setup/customizeOpenshift/stylesheet/icons.css
+		- https://cdn.rawgit.com/devonfw/devonfw-shop-floor/master/dsf4openshift/openshift-cluster-setup/initial-setup/customizeOpenshift/stylesheet/icons.css
     [...]
 ----

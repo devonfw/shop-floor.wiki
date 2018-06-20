@@ -10,7 +10,7 @@ $ sudo groupadd docker
 $ sudo usermod -aG docker $USER
 ----
 === Download Openshift Origin Client
-Download Openshift Origin Client from [here](https://www.openshift.org/download.html#oc-platforms)
+Download Openshift Origin Client from https://www.openshift.org/download.html#oc-platforms[here]
 
 When the download it's complete, only extract it on the directory that you want, for example `/home/administrador/oc`
 

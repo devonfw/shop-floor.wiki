@@ -1,3 +1,5 @@
+// NOT USED IN WIKI, IS OLD CONTENT
+
 The *Team Portal* is an Angular application that serves as entry point for the whole *OpenShift cluster* of the *devonfw-shop-floor 4 OpenShift*. The application is divided in two tabs: *CICD Services* and *My Apps*
 
 == CICD Services
