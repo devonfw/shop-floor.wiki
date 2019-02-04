@@ -12,11 +12,11 @@ First, a Production Line instance is needed. You'll find all the information abo
 The *devonfw-shop-floor 4 Production Line* is intended to offer two different assets:
 
 . Documentation (environment set up for *devonfw projects*)
-. A set of Jenkinsfile(s) and how to create Pipelines to use them (also part of documentation)
+// . A set of Jenkinsfile(s) and how to create Pipelines to use them (also part of documentation)
 
 image::./images/dsf4pl/assets.png[]
 
 = Continue reading...
 
 * link:devonfw-shop-floor-4-production-line-environment[Documentation]
-* link:devonfw-shop-floor-4-production-line-jenkinsfiles[Jenkinsfile(s)]
+// * link:devonfw-shop-floor-4-production-line-jenkinsfiles[Jenkinsfile(s)]
