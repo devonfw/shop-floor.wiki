@@ -1,0 +1,72 @@
+= devonfw shop floor ${project.version}
+The devonfw community
+${project.version}, ${buildtime}: Subtitle {doctitle}
+:description: comprehensive documentation for the devonfw shop floor.
+:sectnums:
+:toc:
+:toc-title: Table of Contents
+:toclevels: 3
+ifdef::backend-pdf[]
+:title-logo-image: image:./images/devonfw.png[pdfwidth=5in,align=center]
+endif::[]
+:imagesdir: ./
+:footnote: test footnote
+:productname: test productname
+
+
+[preface]
+include::home[leveloffset=0]
+
+:toc:
+
+include::dsf-how-to-use[leveloffset=1]
+
+== Provisioning environments
+include::dsf-provisioning-production-line[leveloffset=2]
+include::dsf-provisioning-dsf4docker[leveloffset=2]
+
+== Configuration and services integration
+include::dsf-configuration-nexus[leveloffset=2]
+include::dsf-configuration-sonarqube[leveloffset=2]
+
+== Create project
+=== Create and integrate git repository
+include::dsf-configuration-gitlab[leveloffset=2].
+
+=== start new devonfw project
+
+It is time to create your devonfw project:
+
+  * visit our https://github.com/devonfw/devonfw-tutorial-sources/wiki/build-devon4ng-application[devon4ng] guide.
+  * visitr our https://github.com/devonfw/devonfw-tutorial-sources/wiki/build-devon4j-application[devon4j] guide.
+
+=== cicd configuration
+
+==== Manual configuration
+
+===== Jenkinsfile
+include::dsf-configuration-jenkins[leveloffset=2].
+
+== Deployment
+
+include::dsf-deployment-dsf4openshift[leveloffset=2].
+
+== Annexes
+=== Custom Services
+
+==== BitBucket
+include::dsf-openshift-services-bitbucket-basic-server-setup[leveloffset=3]
+include::dsf-openshift-services-bitbucket-extra-server-configuration[leveloffset=3]
+include::dsf-mirabaud-cicd-environment-setup[leveloffset=2]
+include::dsf-mirabaud-jenkins-gitLab-integration[leveloffset=3]
+include::dsf-mirabaud-jenkins-nexus-integration[leveloffset=3]
+include::dsf-mirabaud-jenkins-sonarqube-integration[leveloffset=3]
+include::dsf-okd[leveloffset=2]
+include::dsf-okd-how-to-install[leveloffset=3]
+include::dsf-okd-initial-setup[leveloffset=3]
+include::dsf-okd-s2i[leveloffset=3]
+include::dsf-okd-templates[leveloffset=3]
+include::dsf-okd-customize[leveloffset=3]
+include::dsf-okd-customize-icons[leveloffset=5]
+include::dsf-okd-customize-catalog[leveloffset=5]
+include::dsf-okd-customize-v3-7[leveloffset=5]
