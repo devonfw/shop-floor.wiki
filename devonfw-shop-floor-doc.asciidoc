@@ -26,12 +26,12 @@ include::dsf-provisioning-production-line[leveloffset=2]
 include::dsf-provisioning-dsf4docker[leveloffset=2]
 
 == Configuration and services integration
-include::dsf-configuration-nexus[leveloffset=2]
-include::dsf-configuration-sonarqube[leveloffset=2]
+include::dsf-configure-nexus[leveloffset=2]
+include::dsf-configure-sonarqube[leveloffset=2]
 
 == Create project
 === Create and integrate git repository
-include::dsf-configuration-gitlab[leveloffset=2].
+include::dsf-configure-gitlab[leveloffset=2].
 
 === start new devonfw project
 
@@ -45,7 +45,7 @@ It is time to create your devonfw project:
 ==== Manual configuration
 
 ===== Jenkinsfile
-include::dsf-configuration-jenkins[leveloffset=2].
+include::dsf-configure-jenkins[leveloffset=2].
 
 == Deployment
 

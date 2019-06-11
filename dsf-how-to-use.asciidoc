@@ -56,13 +56,13 @@ Now you need to add cicd files in your project.
 
 ===== Jenkinsfile
 
-Here you can find all that you need to know to do your link:dsf-configuration-jenkinsfile[Jenkinsfile].
+Here you can find all that you need to know to do your link:dsf-configure-jenkinsfile[Jenkinsfile].
 
 ////
 TODO:
 ==== Dockerfile
 
-Here you can find all that you need to know to do your link:dsf-configuration-dockerfile[Dockerfile].
+Here you can find all that you need to know to do your link:dsf-configure-dockerfile[Dockerfile].
 
 ////
 

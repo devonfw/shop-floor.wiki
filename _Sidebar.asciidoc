@@ -20,7 +20,7 @@
 
 ==== Manual configuration
 
-* link:dsf-configuration-jenkinsfile[Jenkinsfile].
+* link:dsf-configure-jenkinsfile[Jenkinsfile].
 
 == Deployment
 * link:dsf-deployment-dsf4openshift[dsf4openshift].
