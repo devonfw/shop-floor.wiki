@@ -238,8 +238,8 @@ image::./images/configuration/openshift-jenkins-plugin.png[]
 
 Now it is time to add/upgrade the next stages in to your Jenkinsfile
 
-Add link:dsf-configuration-jenkins#create-docker-image[create docker image] stage.
+Add link:dsf-configure-jenkins#create-docker-image[create docker image] stage.
 
-Add link:dsf-configuration-jenkins#deploy-docker-image[deploy docker image] stage.
+Add link:dsf-configure-jenkins#deploy-docker-image[deploy docker image] stage.
 
-Add link:dsf-configuration-jenkins#check-status[check status] stage.
+Add link:dsf-configure-jenkins#check-status[check status] stage.
