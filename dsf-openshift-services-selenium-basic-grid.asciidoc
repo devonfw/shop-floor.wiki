@@ -124,4 +124,4 @@ image::./images/others/selenium/node/done3.png[]
 === Persisten Volumes
 Last part of the installation of the Selenium Grid consists on creating persisten volumes for both, the hub container and the node container.
 
-Persisten Volumes can be easely created folling the the link:dsf-openshift-services-bitbucket-extra-server-configuration.asciidoc[BitBucket Extra server configuration]
+Persisten Volumes can be easely created folling the the link:dsf-openshift-services-bitbucket-extra-server-configuration[BitBucket Extra server configuration]
