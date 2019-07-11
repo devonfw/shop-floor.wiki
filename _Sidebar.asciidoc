@@ -5,25 +5,31 @@
 
 === Provisioning environments
 * link:dsf-provisioning-production-line[Production Line]
-* link:dsf-provisioning-dsf4docker[dsf 4 docker]
+* link:dsf-provisioning-dsf4docker[Docker]
 
 === Configuration and services integration
 * link:dsf-configure-nexus[Nexus]
 * link:dsf-configure-sonarqube[SonarQube]
 
-== Create project
-=== Create and integrate git repository
-* https://github.com/devonfw/devonfw-tutorial-sources/wiki/build-devon4ng-application[devon4ng] guide.
-* https://github.com/devonfw/devonfw-tutorial-sources/wiki/build-devon4j-application[devon4j] guide.
+=== Create project
 
-=== cicd configuration
+* link:dsf-configure-gitlab[Create and integrate git repository]
 
-==== Manual configuration
+* link:dsf-create-new-devonfw-project[Create new devonfw project]
 
-* link:dsf-configure-jenkinsfile[Jenkinsfile].
+* cicd configuration
 
-== Deployment
-* link:dsf-deployment-dsf4openshift[dsf4openshift].
+** Manual configuration
+
+*** link:dsf-configure-jenkinsfile[Jenkinsfile].
+*** link:dsf-configure-dockerfile[Dockerfile].
+
+** Automatic configuration
+
+*** https://github.com/devonfw/cicdgen/wiki[cicdgen documentation].
+
+=== Deployment environments
+* link:dsf-deployment-dsf4openshift[OpenShift].
 
 === Annexes
 * Custom Services
