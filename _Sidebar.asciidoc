@@ -4,10 +4,12 @@
 * link:dsf-how-to-use[How to use it]
 
 === Provisioning environments
+
 * link:dsf-provisioning-production-line[Production Line]
 * link:dsf-provisioning-dsf4docker[Docker]
 
 === Configuration and services integration
+
 * link:dsf-configure-nexus[Nexus]
 * link:dsf-configure-sonarqube[SonarQube]
 
@@ -29,9 +31,15 @@
 *** https://github.com/devonfw/cicdgen/wiki[cicdgen documentation].
 
 === Deployment environments
+
 * link:dsf-deployment-dsf4openshift[OpenShift].
 
+=== Monitoring
+
+* link:dsf-configure-jenkins-build-monitor-view[jenkins build monitor].
+
 === Annexes
+
 * Custom Services
 // ** TODO: MongoDB
 ** BitBucket
