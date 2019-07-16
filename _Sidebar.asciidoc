@@ -1,6 +1,6 @@
 == devonfw Shop Floor Guide
 
-* link:home[Introduction]
+* link:Home[Introduction]
 * link:dsf-how-to-use[How to use it]
 
 === Provisioning environments
