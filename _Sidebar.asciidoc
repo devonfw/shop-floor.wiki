@@ -50,6 +50,7 @@
 ** link:dsf-mirabaud-jenkins-gitLab-integration[jenkins-gitlab integration]
 ** link:dsf-mirabaud-jenkins-nexus-integration[jenkins-nexus integration]
 ** link:dsf-mirabaud-jenkins-sonarqube-integration[jenkins-sonarqube integration]
+* link:dsf-azure-sonarqube-integration.md[SonarQube-Azure DevOps integration]
 * link:dsf-okd[OKD _(OpenShift Origin)_]
 ** link:dsf-okd-how-to-install[How to install]
 ** link:dsf-okd-initial-setup[Initial setup]
