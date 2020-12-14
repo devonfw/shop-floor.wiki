@@ -51,6 +51,7 @@
 ** link:dsf-mirabaud-jenkins-nexus-integration[jenkins-nexus integration]
 ** link:dsf-mirabaud-jenkins-sonarqube-integration[jenkins-sonarqube integration]
 * Azure DevOps
+** link:dsf-azure-install-sonar-with-docker-in-a-virtual-machine[Connect to a VM in Azure and deploy a docker image inside]
 ** link:dsf-azure-sonarqube-integration[SonarQube-Azure DevOps integration]
 ** link:dsf-custom-plugin-for-sonar-AzureDevops[Custom plugin for Sonar]
 ** link:dsf-azure-pipelines[Azure DevOps pipelines]
