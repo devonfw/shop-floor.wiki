@@ -66,4 +66,4 @@ This is a list of useful articles, etc, that I found while creating the template
 
 * https://github.com/openshift/openshift-docs/issues/1329[Template Icons]
 * https://github.com/jbossdemocentral/coolstore-microservice[Red Hat Cool Store Microservice Demo]
-* https://docs.openshift.com/container-platform/latest/install_config/web_console_customization.html[Openshift Web Console Customization]
+* https://docs.openshift.com/container-platform/4.9/web_console/customizing-the-web-console.html[Openshift Web Console Customization]
